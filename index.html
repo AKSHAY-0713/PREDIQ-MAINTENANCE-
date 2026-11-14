@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ï»¿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PREDIQ MACHINE">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>PREDIQ MACHINE — AI Predictive Maintenance</title>
+<title>PREDIQ MACHINE ï¿½ AI Predictive Maintenance</title>
 <style>
 :root{--bg:#061326;--panel:#0d203a;--panel2:#102946;--line:#1d3b5d;--blue:#159cff;--cyan:#31c8ff;--green:#19d889;--amber:#ffad28;--red:#ff4d5d;--purple:#a45cff;--muted:#91a8c4;--white:#eef6ff}
 *{box-sizing:border-box}
@@ -550,7 +550,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
     </div>
   </div>
   <nav class="nav">
-    <a id="nav-dashboard" class="active" href="#dashboard" onclick="navigateTo('dashboard',event)"><span class="ico">¦</span>Dashboard</a>
+    <a id="nav-dashboard" class="active" href="#dashboard" onclick="navigateTo('dashboard',event)"><span class="ico">ï¿½</span>Dashboard</a>
     <a id="nav-machines" href="#machines" onclick="navigateTo('machines',event)"><span class="ico">?</span>Machines</a>
     <a id="nav-analytics" href="#analytics" onclick="navigateTo('analytics',event)"><span class="ico">?</span>Analytics</a>
     <a id="nav-alerts" href="#alerts" onclick="navigateTo('alerts',event)"><span class="ico">?</span>Alerts <b class="count" id="navAlertCount">3</b></a>
@@ -650,7 +650,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
         </div>
       </div>
       <div class="monitor-grid">
-        <div class="metric temp"><div class="symbol">?</div><strong id="metricTemp">72.0°C</strong><small>Temperature</small></div>
+        <div class="metric temp"><div class="symbol">?</div><strong id="metricTemp">72.0ï¿½C</strong><small>Temperature</small></div>
         <div class="metric vib"><div class="symbol">?</div><strong id="metricVib">2.1</strong><small>Vibration mm/s</small></div>
         <div class="metric press"><div class="symbol">?</div><strong id="metricPress">4.8</strong><small>Pressure bar</small></div>
         <div class="metric rpm"><div class="symbol">?</div><strong id="metricRpm">1450</strong><small>RPM</small></div>
@@ -667,7 +667,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
     <article class="panel alerts-panel" id="alerts">
       <div class="panel-head"><div class="panel-title"><i style="color:var(--red)">?</i>Recent Alerts</div><a href="#alerts" onclick="openAlertsModal(event)" style="color:#20aaff;font-size:11px;text-decoration:none">View all ?</a></div>
       <div class="alerts">
-        <div class="alert"><div class="alert-icon">!</div><div><strong style="color:var(--red)">Critical Alert</strong><p>Water Pump #M-004<br>Temperature rising above 85°C</p></div><time>01:15 PM</time></div>
+        <div class="alert"><div class="alert-icon">!</div><div><strong style="color:var(--red)">Critical Alert</strong><p>Water Pump #M-004<br>Temperature rising above 85ï¿½C</p></div><time>01:15 PM</time></div>
         <div class="alert warning"><div class="alert-icon">?</div><div><strong style="color:var(--amber)">Warning</strong><p>Conveyor Belt #M-002<br>Vibration slightly high</p></div><time>12:40 PM</time></div>
         <div class="alert info"><div class="alert-icon">i</div><div><strong style="color:#42baff">Information</strong><p>CNC Machine #M-001<br>Maintenance scheduled</p></div><time>11:30 AM</time></div>
       </div>
@@ -679,12 +679,12 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
       <div class="repair-controls">
         <label for="repairMachine">Select a machine to view repair guidance</label>
         <select id="repairMachine">
-          <option value="pump" selected>Water Pump #M-004 · Critical</option>
-          <option value="compressor">Air Compressor #M-003 · Check Soon</option>
-          <option value="conveyor">Conveyor Belt #M-002 · Healthy</option>
-          <option value="cnc">CNC Machine #M-001 · Healthy</option>
+          <option value="pump" selected>Water Pump #M-004 ï¿½ Critical</option>
+          <option value="compressor">Air Compressor #M-003 ï¿½ Check Soon</option>
+          <option value="conveyor">Conveyor Belt #M-002 ï¿½ Healthy</option>
+          <option value="cnc">CNC Machine #M-001 ï¿½ Healthy</option>
         </select>
-        <div id="repairStatus" class="repair-status">? Critical · Immediate inspection</div>
+        <div id="repairStatus" class="repair-status">? Critical ï¿½ Immediate inspection</div>
         <p id="repairSummary" class="repair-summary">High temperature detected. Stop the pump safely and arrange an inspection before restarting.</p>
         <div class="repair-actions"><button class="btn" onclick="window.print()">Print repair guide ?</button><button class="btn secondary" onclick="downloadRepairGuide()">Download guide ?</button></div>
       </div>
@@ -708,7 +708,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
         <div class="health-row"><span>Air Compressor</span><div class="track"><div class="fill orange" style="width:78%"></div></div><b>78%</b></div>
         <div class="health-row"><span>Water Pump</span><div class="track"><div class="fill purple" style="width:65%"></div></div><b>65%</b></div>
       </div>
-      <p style="font-size:9px;color:#7894b1;margin:14px 0 0">Average machine health · Updated every 5 minutes</p>
+      <p style="font-size:9px;color:#7894b1;margin:14px 0 0">Average machine health ï¿½ Updated every 5 minutes</p>
     </article>
     <article class="panel" id="reports">
       <div class="panel-head"><div class="panel-title"><i style="color:var(--amber)">?</i>Quick Actions</div></div>
@@ -726,7 +726,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
       <button class="btn" onclick="openSafetyModal()">Safety Checklist ?</button>
     </article>
   </section>
-  <div class="footer">© 2026 Machine Predictive Maintenance · Factory operations dashboard</div>
+  <div class="footer">ï¿½ 2026 Machine Predictive Maintenance ï¿½ Factory operations dashboard</div>
 </div>
 <!-- END page-dashboard -->
 
@@ -767,12 +767,12 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
       <div class="repair-controls">
         <label for="repairMachine2">Select a machine to view repair guidance</label>
         <select id="repairMachine2" onchange="renderRepairGuide2()">
-          <option value="pump" selected>Water Pump #M-004 · Critical</option>
-          <option value="compressor">Air Compressor #M-003 · Check Soon</option>
-          <option value="conveyor">Conveyor Belt #M-002 · Healthy</option>
-          <option value="cnc">CNC Machine #M-001 · Healthy</option>
+          <option value="pump" selected>Water Pump #M-004 ï¿½ Critical</option>
+          <option value="compressor">Air Compressor #M-003 ï¿½ Check Soon</option>
+          <option value="conveyor">Conveyor Belt #M-002 ï¿½ Healthy</option>
+          <option value="cnc">CNC Machine #M-001 ï¿½ Healthy</option>
         </select>
-        <div id="repairStatus2" class="repair-status">? Critical · Immediate inspection</div>
+        <div id="repairStatus2" class="repair-status">? Critical ï¿½ Immediate inspection</div>
         <p id="repairSummary2" class="repair-summary">High temperature detected. Stop the pump safely and arrange an inspection before restarting.</p>
         <div class="repair-actions"><button class="btn" onclick="window.print()">Print repair guide ?</button><button class="btn secondary" onclick="downloadRepairGuide()">Download guide ?</button></div>
       </div>
@@ -815,7 +815,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
         </div>
       </div>
       <div class="monitor-grid">
-        <div class="metric temp"><div class="symbol">?</div><strong id="metricTemp2">72.0°C</strong><small>Temperature</small></div>
+        <div class="metric temp"><div class="symbol">?</div><strong id="metricTemp2">72.0ï¿½C</strong><small>Temperature</small></div>
         <div class="metric vib"><div class="symbol">?</div><strong id="metricVib2">2.1</strong><small>Vibration mm/s</small></div>
         <div class="metric press"><div class="symbol">?</div><strong id="metricPress2">4.8</strong><small>Pressure bar</small></div>
         <div class="metric rpm"><div class="symbol">?</div><strong id="metricRpm2">1450</strong><small>RPM</small></div>
@@ -837,7 +837,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px">
       <div class="modal-card"><h5>EDGE BROKER</h5><strong>Connected</strong><small style="color:var(--green)">Zero packet loss</small></div>
       <div class="modal-card"><h5>POLL INTERVAL</h5><strong id="pollIntervalDisplay">1000ms</strong><small style="color:#8fa9c6">Sensor refresh rate</small></div>
-      <div class="modal-card"><h5>DATA POINTS</h5><strong>5 Channels</strong><small style="color:#8fa9c6">Temp · Vib · Press · RPM · Status</small></div>
+      <div class="modal-card"><h5>DATA POINTS</h5><strong>5 Channels</strong><small style="color:#8fa9c6">Temp ï¿½ Vib ï¿½ Press ï¿½ RPM ï¿½ Status</small></div>
     </div>
   </div>
 </div>
@@ -908,7 +908,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
     <div class="kpi-card"><strong>4,210 hrs</strong><span>MTBF (Mean Time Between Failures)</span><small>? Exceeding SLA baseline</small></div>
     <div class="kpi-card"><strong>99.4%</strong><span>Plant Availability</span><small>? Target: 98.5%</small></div>
     <div class="kpi-card"><strong>88.2%</strong><span>OEE Score</span><small style="color:#60c8ff">World-class threshold</small></div>
-    <div class="kpi-card"><strong>18.5 hrs</strong><span>Downtime Prevented</span><small>˜ $24,500 saved</small></div>
+    <div class="kpi-card"><strong>18.5 hrs</strong><span>Downtime Prevented</span><small>ï¿½ $24,500 saved</small></div>
   </div>
   <section class="panel">
     <div class="panel-head"><div class="panel-title"><i style="color:var(--amber)">?</i>Recent Maintenance Logs</div></div>
@@ -1430,7 +1430,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
       <div class="panel" style="padding:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #163656;padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap;gap:8px">
           <div>
-            <h3 id="calManifestHeader" style="margin:0;font-size:15px;color:white">?? Daily Work Manifest — Friday, November 13, 2026</h3>
+            <h3 id="calManifestHeader" style="margin:0;font-size:15px;color:white">?? Daily Work Manifest ï¿½ Friday, November 13, 2026</h3>
             <small style="font-size:11px;color:#9db4cc">Workers upload completed maintenance proof here. Managers review &amp; sign off.</small>
           </div>
           <div style="display:flex;gap:8px">
@@ -1501,14 +1501,14 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
     </div>
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:10px">
       <div style="background:#091b30;border:1px solid #1a3c61;border-radius:12px;padding:16px">
-        <h4 style="color:#20baff;margin:0 0 12px;font-size:12px">? Temperature Limits (°C)</h4>
+        <h4 style="color:#20baff;margin:0 0 12px;font-size:12px">? Temperature Limits (ï¿½C)</h4>
         <div style="display:grid;gap:10px">
           <div>
-            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Warning Limit (°C)</label>
+            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Warning Limit (ï¿½C)</label>
             <input type="number" id="cfgTempWarn" step="0.1" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
           </div>
           <div>
-            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Critical Limit (°C)</label>
+            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Critical Limit (ï¿½C)</label>
             <input type="number" id="cfgTempCrit" step="0.1" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
           </div>
         </div>
@@ -1632,7 +1632,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
       <div class="avatar" style="width:60px;height:60px;font-size:22px" id="profAvatar">AS</div>
       <div>
         <strong style="font-size:16px;display:block" id="profileDisplayName">Admin User</strong>
-        <span style="font-size:11px;color:#8fa9c6" id="profileDisplayRole">Factory Manager · Sector 4</span>
+        <span style="font-size:11px;color:#8fa9c6" id="profileDisplayRole">Factory Manager ï¿½ Sector 4</span>
       </div>
     </div>
     <div style="display:grid;gap:12px">
@@ -1674,7 +1674,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
     </div>
     <div class="panel">
       <div class="panel-head"><div class="panel-title"><i>?</i>Dual Bar Chart Guide</div></div>
-      <p style="font-size:11px;color:#a9bed5;line-height:1.65;margin:10px 0">The Analytics bar chart displays paired <b>Temperature (°C, orange)</b> and <b>Vibration velocity (mm/s, blue)</b> across hourly buckets. The last bar updates live from the telemetry simulator.</p>
+      <p style="font-size:11px;color:#a9bed5;line-height:1.65;margin:10px 0">The Analytics bar chart displays paired <b>Temperature (ï¿½C, orange)</b> and <b>Vibration velocity (mm/s, blue)</b> across hourly buckets. The last bar updates live from the telemetry simulator.</p>
     </div>
     <div class="panel">
       <div class="panel-head"><div class="panel-title"><i style="color:var(--amber)">?</i>Speed &amp; Telemetry Controls</div></div>
@@ -1704,7 +1704,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
   <div class="modal-box">
     <div class="modal-head">
       <div class="modal-title" id="modalTitle">Modal Header</div>
-      <button class="modal-close" onclick="closeModal()">×</button>
+      <button class="modal-close" onclick="closeModal()">ï¿½</button>
     </div>
     <div class="modal-body" id="modalContent"></div>
     <div class="modal-foot" id="modalFoot">
@@ -2281,7 +2281,7 @@ function filterTimeframe(v){
 // Repair recommendation dictionary
 const repairGuides = {
   pump: {
-    status: '? Critical · Immediate inspection',
+    status: '? Critical ï¿½ Immediate inspection',
     cls: '',
     summary: 'High temperature detected. Stop the pump safely and arrange an inspection before restarting.',
     cause: 'Cooling or water-flow restriction, worn bearing, seal friction, or motor misalignment.',
@@ -2295,7 +2295,7 @@ const repairGuides = {
     safety: 'Safety first: Isolate electrical power, apply lockout/tagout, release pressure and verify zero energy before inspection. Work must be performed by an authorised technician.'
   },
   compressor: {
-    status: '? Warning · Plan maintenance',
+    status: '? Warning ï¿½ Plan maintenance',
     cls: 'warn',
     summary: 'Vibration is above its normal level. Schedule an inspection and avoid prolonged heavy loading until checked.',
     cause: 'Loose mounting bolts, worn bearings, belt tension issue, air leak or compressor/motor misalignment.',
@@ -2309,7 +2309,7 @@ const repairGuides = {
     safety: 'Safety first: Shut down, isolate and lock out power. Depressurise the receiver and lines fully before opening any part of the air system.'
   },
   conveyor: {
-    status: '? Healthy · Preventive care',
+    status: '? Healthy ï¿½ Preventive care',
     cls: 'ok',
     summary: 'No active fault is shown. Keep to routine checks to prevent unexpected downtime.',
     cause: 'Potential future wear points include belt tracking, roller bearings, tension and material build-up.',
@@ -2323,7 +2323,7 @@ const repairGuides = {
     safety: 'Safety first: Never reach near a moving belt. Isolate and lock out the conveyor before cleaning, adjustment or repair.'
   },
   cnc: {
-    status: '? Healthy · Preventive care',
+    status: '? Healthy ï¿½ Preventive care',
     cls: 'ok',
     summary: 'No active fault is shown. Maintain accuracy with scheduled cleaning, lubrication and calibration.',
     cause: 'Common wear areas include guides, spindle bearings, coolant system, filters and lubrication lines.',
@@ -2407,10 +2407,10 @@ function downloadRepairGuide() {
 
 function downloadReport() {
   const csv = 'Machine,Status,Health,Temperature,Vibration,LastInspection\n' +
-    'CNC Machine #M-001,Healthy,96%,42°C,0.8 mm/s,2026-11-10\n' +
-    'Conveyor Belt #M-002,Healthy,93%,38°C,1.4 mm/s,2026-11-08\n' +
-    'Air Compressor #M-003,Check Soon,78%,68°C,2.8 mm/s,2026-11-05\n' +
-    'Water Pump #M-004,Critical,65%,86°C,3.4 mm/s,2026-11-01';
+    'CNC Machine #M-001,Healthy,96%,42ï¿½C,0.8 mm/s,2026-11-10\n' +
+    'Conveyor Belt #M-002,Healthy,93%,38ï¿½C,1.4 mm/s,2026-11-08\n' +
+    'Air Compressor #M-003,Check Soon,78%,68ï¿½C,2.8 mm/s,2026-11-05\n' +
+    'Water Pump #M-004,Critical,65%,86ï¿½C,3.4 mm/s,2026-11-01';
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
   a.download = 'machine-predictive-maintenance-report.csv';
@@ -2443,7 +2443,7 @@ function runTelemetryTick() {
   const curPress = Math.max(1, (baseTelemetry.press + parseFloat(pJitter))).toFixed(1);
   const curRpm = baseTelemetry.rpm + rJitter;
 
-  metricTempEl.textContent = curTemp + '°C';
+  metricTempEl.textContent = curTemp + 'ï¿½C';
   metricVibEl.textContent = curVib;
   metricPressEl.textContent = curPress;
   metricRpmEl.textContent = curRpm;
@@ -2535,7 +2535,7 @@ function openStatusModal() {
     <div class="modal-grid">
       <div class="modal-card"><h5>TELEMETRY BUS</h5><strong>Operational</strong><small style="color:var(--green)">100% telemetry uptime</small></div>
       <div class="modal-card"><h5>OVERALL HEALTH</h5><strong>98.7%</strong><small style="color:var(--green)">+1.2% this week</small></div>
-      <div class="modal-card"><h5>TOTAL MACHINES</h5><strong>12 Units</strong><small style="color:#8fa9c6">10 Healthy · 1 Check · 1 Critical</small></div>
+      <div class="modal-card"><h5>TOTAL MACHINES</h5><strong>12 Units</strong><small style="color:#8fa9c6">10 Healthy ï¿½ 1 Check ï¿½ 1 Critical</small></div>
       <div class="modal-card"><h5>NETWORK LATENCY</h5><strong>14 ms</strong><small style="color:var(--green)">Optimal throughput</small></div>
     </div>
     <div style="background:#0a1e34;border:1px solid #1a3c61;border-radius:10px;padding:12px;margin-top:10px">
@@ -2810,7 +2810,7 @@ window.addEventListener('hashchange', function() {
   navigateTo(hash, null);
 });
 
-// On first load – navigate to hash or default dashboard
+// On first load ï¿½ navigate to hash or default dashboard
 function initPageFromRoute() {
   const hash = (window.location.hash || '').replace('#','').trim() || 'dashboard';
   navigateTo(PAGES.includes(hash) ? hash : 'dashboard', null);
@@ -2833,7 +2833,7 @@ function openAlertsModal(e) {
       <div style="background:#280f15;border:1px solid #731e2a;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center">
         <div>
           <span style="color:#ff5f6d;font-weight:700;font-size:11px">? CRITICAL - Water Pump #M-004</span>
-          <div style="font-size:11px;color:#e8b0b8;margin-top:2px">Bearing temperature 86.4°C exceeds 85°C threshold. Risk of seal seizure.</div>
+          <div style="font-size:11px;color:#e8b0b8;margin-top:2px">Bearing temperature 86.4ï¿½C exceeds 85ï¿½C threshold. Risk of seal seizure.</div>
         </div>
         <time style="font-size:10px;color:#c97f8c;white-space:nowrap;margin-left:10px">01:15 PM</time>
       </div>
@@ -2909,7 +2909,7 @@ function openSettingsModal(e) {
 
 async function testBackendFromSettings() {
   const resultEl = document.getElementById('settingsTestResult');
-  resultEl.textContent = 'Testing production endpoint…';
+  resultEl.textContent = 'Testing production endpointï¿½';
   const customUrl = document.getElementById('settingWebhook').value.trim();
   if (customUrl && typeof ENV_CONFIG !== 'undefined') {
     ENV_CONFIG.setWebhookUrl(customUrl);
@@ -2954,11 +2954,11 @@ function openHelpModal(e) {
       </div>
       <div class="modal-card">
         <h5>Dual Bar Chart Visualizer</h5>
-        <div style="font-size:11px;color:#a9bed5">Displays paired temperature (°C in orange) and vibration velocity (mm/s in blue) across 1-hour historical buckets.</div>
+        <div style="font-size:11px;color:#a9bed5">Displays paired temperature (ï¿½C in orange) and vibration velocity (mm/s in blue) across 1-hour historical buckets.</div>
       </div>
       <div class="modal-card">
         <h5>Speed & Keyboard Controls</h5>
-        <div style="font-size:11px;color:#a9bed5">Click <b>? Speed Pill</b> to cycle 1s Fast / 0.5s Turbo / 2s · Press <code style="background:#142d4a;padding:2px 5px;border-radius:4px">Esc</code> to close modals.</div>
+        <div style="font-size:11px;color:#a9bed5">Click <b>? Speed Pill</b> to cycle 1s Fast / 0.5s Turbo / 2s ï¿½ Press <code style="background:#142d4a;padding:2px 5px;border-radius:4px">Esc</code> to close modals.</div>
       </div>
     </div>
   `;
@@ -2992,7 +2992,7 @@ function updateDashboardFromBackend(data) {
   if (data.criticalAlerts !== undefined && statStrongs[3]) statStrongs[3].textContent = data.criticalAlerts;
 
   // 3. Real-Time telemetry metrics
-  if (data.temperature !== undefined) metricTempEl.textContent = data.temperature + '°C';
+  if (data.temperature !== undefined) metricTempEl.textContent = data.temperature + 'ï¿½C';
   if (data.vibration !== undefined) metricVibEl.textContent = data.vibration;
   if (data.pressure !== undefined) metricPressEl.textContent = data.pressure;
   if (data.rpm !== undefined) metricRpmEl.textContent = data.rpm;
@@ -3059,7 +3059,7 @@ function updateDashboardFromBackend(data) {
     if (actionEl && g.action) actionEl.textContent = g.action;
     if (repStatus) {
       const urgencyColor = /high|critical/i.test(g.urgency || '') ? 'var(--red)' : /medium|warn/i.test(g.urgency || '') ? 'var(--amber)' : 'var(--green)';
-      repStatus.textContent = `? ${g.urgency || 'AI Analysed'} · From Backend`;
+      repStatus.textContent = `? ${g.urgency || 'AI Analysed'} ï¿½ From Backend`;
       repStatus.style.color = urgencyColor;
     }
   }
@@ -3117,7 +3117,7 @@ function initMachinaApiEvents() {
       statusEl.innerHTML = '<span style="color:var(--green)">? Backend Connected</span>';
       if (badge) { badge.textContent = '? Backend'; badge.style.color = 'var(--green)'; }
     } else if (status === 'CONNECTING') {
-      statusEl.innerHTML = '<span style="color:var(--amber)">? Connecting…</span>';
+      statusEl.innerHTML = '<span style="color:var(--amber)">? Connectingï¿½</span>';
     } else if (status === 'ERROR') {
       statusEl.innerHTML = '<span style="color:var(--red)">? Backend Error</span>';
     } else if (status === 'IDLE') {
@@ -3143,8 +3143,8 @@ async function syncWithSNSBackend() {
 
   if (!syncBtn || !statusEl) return;
   syncBtn.disabled = true;
-  syncBtn.textContent = 'Syncing…';
-  statusEl.innerHTML = '<span style="color:var(--amber)">? Connecting…</span>';
+  syncBtn.textContent = 'Syncingï¿½';
+  statusEl.innerHTML = '<span style="color:var(--amber)">? Connectingï¿½</span>';
 
   // Use selected machine from repair recommendations dropdown
   const selectedMachine = (document.getElementById('repairMachine') || {}).value || 'pump';
@@ -3159,16 +3159,16 @@ async function syncWithSNSBackend() {
       statusEl.innerHTML = '<span style="color:var(--green)">? Backend Connected</span>';
       const badge = document.getElementById('telemetrySource');
       if (badge) { badge.textContent = '? Backend'; badge.style.color = 'var(--green)'; }
-      showToast('Backend connected (200 OK) · Webhook active');
+      showToast('Backend connected (200 OK) ï¿½ Webhook active');
     } else {
       const errMsg = result.error || 'Unknown error';
       statusEl.innerHTML = `<span style="color:var(--red)" title="${errMsg}">? Backend Error</span>`;
 
       // Identify if it's the "workflow inactive" error and guide the user
       if (/inactive|not found/i.test(errMsg)) {
-        showToast('? SNS Hub workflow inactive – please enable it in your SNS Hub dashboard');
+        showToast('? SNS Hub workflow inactive ï¿½ please enable it in your SNS Hub dashboard');
       } else if (/timeout|abort/i.test(errMsg)) {
-        showToast('? Backend timeout – check network or increase timeout in settings');
+        showToast('? Backend timeout ï¿½ check network or increase timeout in settings');
       } else {
         showToast('Backend error: ' + errMsg.substring(0, 60));
       }
@@ -3239,7 +3239,7 @@ function updateHealthBars2(v) {
 async function testBackendFromSettingsPage() {
   const resultEl = document.getElementById('settingsPageTestResult');
   if (!resultEl) return;
-  resultEl.textContent = 'Testing production endpoint…';
+  resultEl.textContent = 'Testing production endpointï¿½';
   const urlEl = document.getElementById('settingWebhookPage');
   if (urlEl && typeof ENV_CONFIG !== 'undefined') ENV_CONFIG.setWebhookUrl(urlEl.value.trim());
   const res = await MachinaApi.sync();
@@ -3441,7 +3441,7 @@ function speakText(text) {
   try {
     window.speechSynthesis.cancel(); // Stop ongoing speech
     // Clean HTML tags and markdown symbols for natural reading
-    const clean = text.replace(/<[^>]*>/g, ' ').replace(/[*#•??????????????????]/g, '').replace(/\s+/g, ' ').trim();
+    const clean = text.replace(/<[^>]*>/g, ' ').replace(/[*#ï¿½??????????????????]/g, '').replace(/\s+/g, ' ').trim();
     if (!clean) return;
     const utterance = new SpeechSynthesisUtterance(clean);
     utterance.rate = 1.0;
@@ -3598,50 +3598,50 @@ async function processMachinaAiQuery(query) {
 
   // 1. Check if user is asking about specific machine status
   if (lower.includes('water pump') || lower.includes('m-004') || lower.includes('pump')) {
-    const temp = document.getElementById('metricTemp') ? document.getElementById('metricTemp').textContent : '86.4°C';
+    const temp = document.getElementById('metricTemp') ? document.getElementById('metricTemp').textContent : '86.4ï¿½C';
     const vib = document.getElementById('metricVib') ? document.getElementById('metricVib').textContent : '3.4 mm/s';
     return `?? <b>Water Pump #M-004 Status: CRITICAL</b><br><br>
-    • <b>Temperature:</b> ${temp} (High - exceeds 85°C limit)<br>
-    • <b>Vibration:</b> ${vib} (Elevated)<br>
-    • <b>Suspected Cause:</b> Cooling water restriction, seal friction, or worn drive bearing.<br>
-    • <b>Action SOP:</b> Stop pump safely. Bleed pressure to 0 bar. Check inlet filter & discharge valve. Inspect mechanical seal.<br>
+    ï¿½ <b>Temperature:</b> ${temp} (High - exceeds 85ï¿½C limit)<br>
+    ï¿½ <b>Vibration:</b> ${vib} (Elevated)<br>
+    ï¿½ <b>Suspected Cause:</b> Cooling water restriction, seal friction, or worn drive bearing.<br>
+    ï¿½ <b>Action SOP:</b> Stop pump safely. Bleed pressure to 0 bar. Check inlet filter & discharge valve. Inspect mechanical seal.<br>
     <a href="#machines" onclick="navigateTo('machines',event);selectMachineRow('pump')" style="color:#20baff;text-decoration:none">? Open Machine SOP</a>`;
   }
 
   if (lower.includes('compressor') || lower.includes('m-003')) {
     return `?? <b>Air Compressor #M-003 Status: Check Soon (78% Health)</b><br><br>
-    • <b>Telemetry:</b> Temp 68.0°C · Vibration 2.8 mm/s · Pressure 7.2 bar · RPM 1750<br>
-    • <b>Recommended Checks:</b> Check foundation bolts, belt tension, and intake air filter.<br>
+    ï¿½ <b>Telemetry:</b> Temp 68.0ï¿½C ï¿½ Vibration 2.8 mm/s ï¿½ Pressure 7.2 bar ï¿½ RPM 1750<br>
+    ï¿½ <b>Recommended Checks:</b> Check foundation bolts, belt tension, and intake air filter.<br>
     <a href="#machines" onclick="navigateTo('machines',event);selectMachineRow('compressor')" style="color:#20baff;text-decoration:none">? View Compressor Details</a>`;
   }
 
   if (lower.includes('conveyor') || lower.includes('m-002')) {
     return `? <b>Conveyor Belt #M-002 Status: Healthy (93% Health)</b><br><br>
-    • <b>Telemetry:</b> Temp 38.0°C · Vibration 1.4 mm/s · Pressure 2.1 bar · RPM 920<br>
-    • <b>Preventive Care:</b> Routine inspection of belt edges and roller bearings scheduled.`;
+    ï¿½ <b>Telemetry:</b> Temp 38.0ï¿½C ï¿½ Vibration 1.4 mm/s ï¿½ Pressure 2.1 bar ï¿½ RPM 920<br>
+    ï¿½ <b>Preventive Care:</b> Routine inspection of belt edges and roller bearings scheduled.`;
   }
 
   if (lower.includes('cnc') || lower.includes('m-001')) {
     return `? <b>CNC Machine #M-001 Status: Healthy (96% Health)</b><br><br>
-    • <b>Telemetry:</b> Temp 42.0°C · Vibration 0.8 mm/s · Pressure 6.0 bar · RPM 3200<br>
-    • <b>Status:</b> Optimum spindle alignment and automatic lubrication active.`;
+    ï¿½ <b>Telemetry:</b> Temp 42.0ï¿½C ï¿½ Vibration 0.8 mm/s ï¿½ Pressure 6.0 bar ï¿½ RPM 3200<br>
+    ï¿½ <b>Status:</b> Optimum spindle alignment and automatic lubrication active.`;
   }
 
   // 2. Plant Health
   if (lower.includes('health') || lower.includes('plant') || lower.includes('overview') || lower.includes('summary')) {
     const health = document.querySelector('.health-pill strong') ? document.querySelector('.health-pill strong').textContent : '98.7%';
     return `?? <b>Plant Health Overview:</b><br><br>
-    • <b>Overall Health:</b> ${health} (+1.2% this week)<br>
-    • <b>Active Fleet:</b> 12 Machines (10 Healthy, 1 Check Soon, 1 Critical)<br>
-    • <b>Mean Time Between Failures (MTBF):</b> 4,210 hrs<br>
-    • <b>Availability:</b> 99.4%<br>
-    • <b>Downtime Prevented:</b> 18.5 hrs (˜ $24,500 saved)`;
+    ï¿½ <b>Overall Health:</b> ${health} (+1.2% this week)<br>
+    ï¿½ <b>Active Fleet:</b> 12 Machines (10 Healthy, 1 Check Soon, 1 Critical)<br>
+    ï¿½ <b>Mean Time Between Failures (MTBF):</b> 4,210 hrs<br>
+    ï¿½ <b>Availability:</b> 99.4%<br>
+    ï¿½ <b>Downtime Prevented:</b> 18.5 hrs (ï¿½ $24,500 saved)`;
   }
 
   // 3. Alerts
   if (lower.includes('alert') || lower.includes('warning') || lower.includes('critical')) {
     return `?? <b>Current Active Alerts (3 Total):</b><br><br>
-    1. ?? <b>Critical:</b> Water Pump #M-004 overtemperature (>85°C)<br>
+    1. ?? <b>Critical:</b> Water Pump #M-004 overtemperature (>85ï¿½C)<br>
     2. ?? <b>Warning:</b> Conveyor Belt #M-002 vibration harmonic (2.8 mm/s)<br>
     3. ?? <b>Info:</b> CNC Machine #M-001 scheduled lubrication cycle<br>
     <a href="#alerts" onclick="navigateTo('alerts',event)" style="color:#20baff;text-decoration:none">? Go to Alerts Console</a>`;
@@ -3664,9 +3664,9 @@ async function processMachinaAiQuery(query) {
   if (lower.includes('sync') || lower.includes('backend') || lower.includes('webhook') || lower.includes('api')) {
     const isConn = MachinaApi && MachinaApi.status === 'CONNECTED';
     return `?? <b>Backend Integration Status:</b><br><br>
-    • <b>Status:</b> ${isConn ? '?? Connected (200 OK)' : '?? ' + (MachinaApi.status || 'Active')}<br>
-    • <b>Webhook:</b> <code>api.agents.snsihub.ai/webhook/...</code><br>
-    • <b>Model:</b> SNS Hub / gemini-3.5-flash-lite multi-agent pipeline.<br>
+    ï¿½ <b>Status:</b> ${isConn ? '?? Connected (200 OK)' : '?? ' + (MachinaApi.status || 'Active')}<br>
+    ï¿½ <b>Webhook:</b> <code>api.agents.snsihub.ai/webhook/...</code><br>
+    ï¿½ <b>Model:</b> SNS Hub / gemini-3.5-flash-lite multi-agent pipeline.<br>
     You can trigger a manual sync anytime by clicking <b>Connect / Sync</b> in the top right.`;
   }
 
@@ -3688,7 +3688,7 @@ async function processMachinaAiQuery(query) {
   
   if (groqKey) {
     try {
-      const curTemp = document.getElementById('metricTemp') ? document.getElementById('metricTemp').textContent : '86.4°C';
+      const curTemp = document.getElementById('metricTemp') ? document.getElementById('metricTemp').textContent : '86.4ï¿½C';
       const curVib = document.getElementById('metricVib') ? document.getElementById('metricVib').textContent : '3.4 mm/s';
       const curPress = document.getElementById('metricPress') ? document.getElementById('metricPress').textContent : '4.8 bar';
       const curRpm = document.getElementById('metricRpm') ? document.getElementById('metricRpm').textContent : '1450';
@@ -3759,10 +3759,10 @@ Respond warmly, conversationally, concisely (2-4 brief bullet points maximum), g
       const sev = parsed.severity || 'Normal';
       const status = parsed.status || 'Monitored';
       return `?? <b>Your Friend's AI Diagnosis:</b><br><br>
-      • <b>Query:</b> "${escapeHtml(query)}"<br>
-      • <b>Telemetry Severity:</b> <b>${sev}</b><br>
-      • <b>Status:</b> ${status}<br>
-      • <b>Insight:</b> Sensor readings are actively monitored. For quick checks, ask me about <i>Water Pump</i>, <i>Air Compressor</i>, or <i>Plant Health</i>!`;
+      ï¿½ <b>Query:</b> "${escapeHtml(query)}"<br>
+      ï¿½ <b>Telemetry Severity:</b> <b>${sev}</b><br>
+      ï¿½ <b>Status:</b> ${status}<br>
+      ï¿½ <b>Insight:</b> Sensor readings are actively monitored. For quick checks, ask me about <i>Water Pump</i>, <i>Air Compressor</i>, or <i>Plant Health</i>!`;
     }
   } catch (e) {
     // Graceful fallback response
@@ -3770,8 +3770,8 @@ Respond warmly, conversationally, concisely (2-4 brief bullet points maximum), g
 
   return `?? <b>Your Friend:</b><br><br>
   Got it! I checked our plant systems regarding <i>"${escapeHtml(query)}"</i>.<br><br>
-  • <b>Plant Overview:</b> 12 units connected, with Water Pump #M-004 needing attention (>85°C).<br>
-  • <b>Need a quick answer?</b> Tap any suggestion chip above or click ?? to talk to me!`;
+  ï¿½ <b>Plant Overview:</b> 12 units connected, with Water Pump #M-004 needing attention (>85ï¿½C).<br>
+  ï¿½ <b>Need a quick answer?</b> Tap any suggestion chip above or click ?? to talk to me!`;
 }
 
 // Initialise API events after DOM + scripts are ready
@@ -3841,7 +3841,7 @@ function splashQuickLogin(role) {
 
 function _completeSplashLogin(role, email) {
   const btn = document.getElementById('splashLoginBtn');
-  if (btn) { btn.textContent = '? Authenticating…'; btn.disabled = true; }
+  if (btn) { btn.textContent = '? Authenticatingï¿½'; btn.disabled = true; }
 
   setTimeout(() => {
     // Determine user based on role
@@ -3897,7 +3897,7 @@ function _completeSplashLogin(role, email) {
       return;
     }
   } catch(e) {}
-  // No session — show splash
+  // No session ï¿½ show splash
 })();
 
 function logoutMachina(e) {
@@ -4193,7 +4193,7 @@ function renderAdminsTable() {
       <td><span style="font-family:monospace;color:#20baff;font-weight:600">${a.admin_id}</span></td>
       <td><strong>${escapeHtml(a.name)}</strong></td>
       <td><a href="mailto:${escapeHtml(a.email)}" style="color:#8eb3d8;text-decoration:none">${escapeHtml(a.email)}</a></td>
-      <td>${escapeHtml(a.phone || '—')}</td>
+      <td>${escapeHtml(a.phone || 'ï¿½')}</td>
       <td><span class="badge blue">${escapeHtml(a.role)}</span></td>
       <td>${escapeHtml(a.department)}</td>
       <td><span class="badge ${a.status === 'Active' ? 'green' : 'amber'}">${escapeHtml(a.status || 'Active')}</span></td>
@@ -4333,7 +4333,7 @@ function renderWorkersTable() {
       <td><span style="font-family:monospace;color:#20baff;font-weight:600">${w.worker_id}</span></td>
       <td>
         <strong>${escapeHtml(w.name)}</strong>
-        <div style="font-size:10px;color:#7e9cbe">${escapeHtml(w.email)} · ${escapeHtml(w.phone || '')}</div>
+        <div style="font-size:10px;color:#7e9cbe">${escapeHtml(w.email)} ï¿½ ${escapeHtml(w.phone || '')}</div>
       </td>
       <td>${escapeHtml(w.designation)}</td>
       <td>${escapeHtml(w.department)}</td>
@@ -4492,7 +4492,7 @@ function renderMachinesTable() {
         <tr onclick="selectMachineById('${m.machine_id}')" data-id="${m.machine_id}">
           <td class="machine-name">
             <strong>${escapeHtml(m.machine_name || m.machine_id)}</strong>
-            <div style="font-size:10px;color:#7e9cbe">${escapeHtml(m.machine_type || '')} · ${escapeHtml(m.location || 'Sector 4')} · Lead: ${escapeHtml(m.assigned_worker || 'Tech')}</div>
+            <div style="font-size:10px;color:#7e9cbe">${escapeHtml(m.machine_type || '')} ï¿½ ${escapeHtml(m.location || 'Sector 4')} ï¿½ Lead: ${escapeHtml(m.assigned_worker || 'Tech')}</div>
           </td>
           <td><span class="status ${statusClass}">${escapeHtml(m.status)}</span></td>
           <td class="health">${m.health_score}%</td>
@@ -4634,7 +4634,7 @@ function openEditMachineModal(machineId = null) {
         <input type="number" id="m_mch_health" value="${machine.health_score}" min="0" max="100" step="0.5" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
       </div>
       <div>
-        <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Temp Threshold (°C)</label>
+        <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Temp Threshold (ï¿½C)</label>
         <input type="number" id="m_mch_temp" value="${machine.temp_threshold || 75}" step="0.5" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
       </div>
     </form>
@@ -5299,7 +5299,7 @@ function loadProfileForm() {
   if (r) r.value = prof.role || 'Factory Manager';
 
   if (dn) dn.textContent = prof.name || 'Alex Sterling';
-  if (dr) dr.textContent = (prof.role || 'Factory Manager') + ' · ' + (prof.department || 'Operations');
+  if (dr) dr.textContent = (prof.role || 'Factory Manager') + ' ï¿½ ' + (prof.department || 'Operations');
   if (av && prof.name) {
     const initials = prof.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
     av.textContent = initials || 'AS';
@@ -5394,7 +5394,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // -- 1. SENSOR HARDWARE DATA STORE ------------------------------------------
   const DEFAULT_SENSORS = [
-    { sensor_id: 'SNS-TMP-401', name: 'PT100 RTD Thermal Sensor', type: 'Temperature', machine_id: 'M-004', protocol: 'Modbus TCP', sampling_rate: '1s', signal: '99%', status: 'Connected', reading: '86.4°C' },
+    { sensor_id: 'SNS-TMP-401', name: 'PT100 RTD Thermal Sensor', type: 'Temperature', machine_id: 'M-004', protocol: 'Modbus TCP', sampling_rate: '1s', signal: '99%', status: 'Connected', reading: '86.4ï¿½C' },
     { sensor_id: 'SNS-VIB-402', name: 'PCB Piezotronics 3-Axis Vibration', type: 'Vibration', machine_id: 'M-004', protocol: 'MQTT', sampling_rate: '500ms', signal: '96%', status: 'Connected', reading: '3.18 mm/s' },
     { sensor_id: 'SNS-PRS-301', name: 'WIKA Ceramic Pressure Transmitter', type: 'Pressure', machine_id: 'M-003', protocol: 'OPC-UA', sampling_rate: '1s', signal: '94%', status: 'Connected', reading: '6.8 bar' },
     { sensor_id: 'SNS-RPM-101', name: 'Banner Optical Encoder Tachometer', type: 'RPM', machine_id: 'M-001', protocol: 'RS-485', sampling_rate: '200ms', signal: '98%', status: 'Connected', reading: '2420 RPM' },
@@ -5503,7 +5503,7 @@ function applyRolePermissions() {
     topUserName.textContent = user.name || 'Alex Sterling';
   }
   if (topUserRole) {
-    topUserRole.textContent = isManager ? 'Factory Manager · Admin' : 'Technician · Employee';
+    topUserRole.textContent = isManager ? 'Factory Manager ï¿½ Admin' : 'Technician ï¿½ Employee';
   }
 
   // Update Sidebar Navigation visibility / lock badges
@@ -5577,7 +5577,7 @@ function openLoginModal() {
         </div>
         <div>
           <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Password</label>
-          <input type="password" id="authLoginPassword" value="••••••••••••" placeholder="Enter password" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px" required>
+          <input type="password" id="authLoginPassword" value="ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" placeholder="Enter password" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px" required>
         </div>
         <div>
           <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Select Access Tier</label>
@@ -5752,7 +5752,7 @@ function saveConnectSensorForm() {
     return;
   }
 
-  const reading = type === 'Temperature' ? '76.2°C' : type === 'Vibration' ? '1.85 mm/s' : type === 'Pressure' ? '5.4 bar' : '1820 RPM';
+  const reading = type === 'Temperature' ? '76.2ï¿½C' : type === 'Vibration' ? '1.85 mm/s' : type === 'Pressure' ? '5.4 bar' : '1820 RPM';
 
   window.MachinaBackend.saveSensor({
     sensor_id,
@@ -5789,7 +5789,7 @@ function calibrateSensor(id) {
 // -- 6. INITIALIZATION & ROUTER GUARD -----------------------------------------
 
 // =============================================================================
-// MACHINA AI — ALERT NOTIFICATION SYSTEM v2.0
+// MACHINA AI ï¿½ ALERT NOTIFICATION SYSTEM v2.0
 // Dynamic alerts from telemetry thresholds + floating panel + sensor telemetry
 // =============================================================================
 
@@ -6057,7 +6057,7 @@ function toggleAlertPanel() {
 
 
 // ---------------------------------------------------------------------------
-// MACHINA AI — DASHBOARD DANGER ALERTS & WORK CALENDAR ENGINE
+// MACHINA AI ï¿½ DASHBOARD DANGER ALERTS & WORK CALENDAR ENGINE
 // ---------------------------------------------------------------------------
 
 // --- 1. DASHBOARD DANGER BANNER & REAL-TIME ALERTS -------------------------
@@ -6204,7 +6204,7 @@ function ensureCalendarMissionsSeeded() {
       completed_time: '11:45 AM',
       completed_by: 'David Chen',
       hours_spent: '2.5',
-      completion_notes: 'Flushed coolant manifold, replaced 5-micron spin-on filter cartridge. Spindle thermal test passed at 3000 RPM (stabilized at 54°C). Zero particulate in oil analysis.',
+      completion_notes: 'Flushed coolant manifold, replaced 5-micron spin-on filter cartridge. Spindle thermal test passed at 3000 RPM (stabilized at 54ï¿½C). Zero particulate in oil analysis.',
       replaced_parts: '5-Micron Synthetic Filter Cartridge, Buna-N Gasket Set',
       proof_image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80',
       proof_file_name: 'Spindle_Lubricant_Thermal_Scan_Nov13.png',
@@ -6400,7 +6400,7 @@ function renderCalendarDayManifest() {
   const niceDate = dateObj.toLocaleDateString('en-US', dateOptions);
 
   if (headerEl) {
-    headerEl.innerHTML = `?? Tasks Manifest — <span style="color:#20baff">${niceDate}</span>`;
+    headerEl.innerHTML = `?? Tasks Manifest ï¿½ <span style="color:#20baff">${niceDate}</span>`;
   }
 
   // Filter missions for the chosen date
@@ -6591,7 +6591,7 @@ function openWorkerUploadModal(missionId) {
 
       <div>
         <label style="font-size:11px;color:#a9bed5;display:block;margin-bottom:4px">Work Execution Summary / Completion Notes *</label>
-        <textarea id="wuk_notes" rows="3" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:10px;font-size:11px" placeholder="Describe the physical work done, inspection readings, lubrication, torque checks, or vibration improvements..." required>Bearing housing disassembled, cleaned with industrial solvent, and lubricated with synthetic NLGI-2 grease. Thermal scan stabilized at 62°C post-calibration.</textarea>
+        <textarea id="wuk_notes" rows="3" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:10px;font-size:11px" placeholder="Describe the physical work done, inspection readings, lubrication, torque checks, or vibration improvements..." required>Bearing housing disassembled, cleaned with industrial solvent, and lubricated with synthetic NLGI-2 grease. Thermal scan stabilized at 62ï¿½C post-calibration.</textarea>
       </div>
 
       <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px">
@@ -6920,7 +6920,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try {
     const ex = getMachinaAlerts();
     if (!ex.length) {
-      pushAlert('M-004','Water Pump #M-004','Temperature','critical','Bearing temperature 86.4°C exceeds 85°C threshold. Risk of seal seizure. Immediate inspection required.');
+      pushAlert('M-004','Water Pump #M-004','Temperature','critical','Bearing temperature 86.4ï¿½C exceeds 85ï¿½C threshold. Risk of seal seizure. Immediate inspection required.');
       pushAlert('M-002','Conveyor Belt #M-002','Vibration-warn','warning','Vibration 2.8 mm/s detected on primary roller. Schedule inspection before next shift.');
       pushAlert('M-001','CNC Machine #M-001','Maintenance','info','Routine lubrication scheduled for 03:00 PM shift changeover. No action required.');
     }

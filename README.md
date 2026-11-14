@@ -82,12 +82,12 @@
 
 ## 📱 Mobile & APK
 
-- **Android Studio Project**: Located in [`machina-android-app/`](./machina-android-app)
-- **Flutter Project**: Located in [`machina_flutter_app/`](./machina_flutter_app)
+- **Android Studio Project**: Located in [`android-app/`](./android-app)
+- **Flutter Project**: Located in [`flutter-app/`](./flutter-app)
 
 To build the APK via Flutter:
 ```bash
-cd machina_flutter_app
+cd flutter-app
 flutter pub get
 flutter build apk --release
 ```
