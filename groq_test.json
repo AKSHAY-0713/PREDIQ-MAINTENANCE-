@@ -1,0 +1,10 @@
+{
+  "model": "llama-3.3-70b-versatile",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Respond with: Groq connection successful."
+    }
+  ],
+  "max_tokens": 20
+}

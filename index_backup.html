@@ -1,0 +1,1661 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Machine Predictive Maintenance</title>
+<style>
+:root{--bg:#061326;--panel:#0d203a;--panel2:#102946;--line:#1d3b5d;--blue:#159cff;--cyan:#31c8ff;--green:#19d889;--amber:#ffad28;--red:#ff4d5d;--purple:#a45cff;--muted:#91a8c4;--white:#eef6ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transparent 42%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+.sidebar{background:#081a30;border-right:1px solid #17416a;padding:24px 16px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 14px;cursor:pointer}
+.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#20baff,#0871df);display:grid;place-items:center;font-size:23px;box-shadow:0 0 24px #078bff55}
+.brand strong{font-size:20px;letter-spacing:-.5px}
+.brand small{display:block;color:#8fa9c6;font-size:10px;margin-top:2px}
+.nav{display:grid;gap:7px}
+.nav a{color:#b8c9de;text-decoration:none;padding:12px 13px;border-radius:12px;display:flex;gap:13px;align-items:center;font-size:14px;transition:background .1s ease,color .1s ease;cursor:pointer}
+.nav a:hover,.nav a.active{background:linear-gradient(90deg,#087fe8,#10559b);color:white;box-shadow:0 7px 20px #007bdb2b}
+.nav .ico{font-size:18px;width:22px;text-align:center}
+.nav .count{margin-left:auto;background:#f04452;color:white;border-radius:20px;padding:2px 8px;font-size:11px}
+.side-status{margin-top:auto;background:linear-gradient(135deg,#073c42,#0d2943);border:1px solid #146c70;border-radius:15px;padding:15px;cursor:pointer;transition:border-color .1s}
+.side-status:hover{border-color:#20baff}
+.side-status .dot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(25,216,137,0.7)}70%{box-shadow:0 0 0 8px rgba(25,216,137,0)}100%{box-shadow:0 0 0 0 rgba(25,216,137,0)}}
+.side-status strong{font-size:13px}
+.side-status p{font-size:11px;color:#9eb8cf;margin:8px 0 0}
+.main{min-width:0;padding:22px 26px 30px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+.search{display:flex;align-items:center;gap:10px;background:#102744;border:1px solid #294968;border-radius:30px;padding:11px 16px;width:min(440px,60%);color:#9db2ca;transition:border-color .1s,box-shadow .1s}
+.search:focus-within{border-color:#20baff;box-shadow:0 0 12px #20baff33}
+.search input{background:transparent;border:0;outline:0;color:white;width:100%;font-size:13px}
+.top-right{display:flex;align-items:center;gap:14px}
+#backendStatus{display:inline-flex;align-items:center;gap:6px;font-size:11px;white-space:nowrap;padding:4px 8px;border-radius:8px;background:#0c223c;border:1px solid #1b3d60}
+#syncBackendBtn{white-space:nowrap;cursor:pointer}
+.bell{position:relative;font-size:20px;cursor:pointer;padding:4px}
+.bell:after{content:'3';position:absolute;right:-5px;top:-4px;background:var(--red);border-radius:50%;font-size:9px;padding:2px 5px}
+.profile{display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;padding:4px 8px;border-radius:10px;transition:background .1s}
+.profile:hover{background:#112d4d}
+.avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#42d4ff,#0874dc);display:grid;place-items:center;font-weight:700}
+.profile small{display:block;color:#9bb1c9;font-size:10px;margin-top:3px}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:25px 28px;margin-bottom:19px;background:linear-gradient(105deg,#0c2948 0%,#0b2440 48%,#123c60 100%);border:1px solid #245078;min-height:160px}
+.hero:after{content:'⚙';position:absolute;right:8%;top:-60px;font-size:240px;color:#44baff;opacity:.055;transform:rotate(15deg);pointer-events:none}
+.eyebrow{color:#61caff;text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:700}
+.hero h1{font-size:clamp(25px,3vw,36px);line-height:1.1;margin:9px 0 7px;letter-spacing:-1px}
+.hero h1 span{color:#21aaff}
+.hero p{color:#b8cce1;margin:0;font-size:14px}
+.hero-actions{display:flex;gap:10px;margin-top:17px}
+.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:650;font-size:12px;cursor:pointer;background:linear-gradient(90deg,#0789f6,#0872d5);color:white;box-shadow:0 6px 16px #007fe633;transition:filter .1s,transform .08s;will-change:transform}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.secondary{background:#183a5c;border:1px solid #315779;box-shadow:none}
+.btn.secondary:hover{background:#1f4872}
+.health-pill{position:absolute;right:28px;top:35px;display:flex;align-items:center;gap:13px;background:#061a30b8;border:1px solid #2d638c;padding:14px 19px;border-radius:14px;z-index:1;backdrop-filter:blur(4px)}
+.health-ring{width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--green) 0 98.7%,#28435e 98.7%);display:grid;place-items:center;transition:background .2s}
+.health-ring:before{content:'';width:39px;height:39px;border-radius:50%;background:#0b2742}
+.health-pill strong{font-size:25px}
+.health-pill small{display:block;color:#a9c1d9;font-size:11px;margin-top:2px}
+.health-pill em{font-style:normal;color:var(--green);font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}
+.stat{border:1px solid #234565;border-radius:14px;padding:15px 16px;background:linear-gradient(135deg,#102b4a,#0b1e35);display:flex;align-items:center;gap:13px;min-width:0;transition:transform .1s,border-color .1s;will-change:transform}
+.stat:hover{transform:translateY(-2px);border-color:#20baff}
+.stat-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.stat:nth-child(1) .stat-icon{background:#0c4c85}
+.stat:nth-child(2) .stat-icon{background:#07563f}
+.stat:nth-child(3) .stat-icon{background:#624013}
+.stat:nth-child(4) .stat-icon{background:#671f35}
+.stat strong{font-size:24px;display:block}
+.stat span{font-size:11px;color:#a9bed5;white-space:nowrap}
+.stat small{margin-left:auto;color:#7da2c6;font-size:10px;white-space:nowrap}
+.content-grid{display:grid;grid-template-columns:1.35fr 1.1fr .78fr;gap:14px;align-items:stretch}
+.panel{background:linear-gradient(145deg,#102743,#0a1b31);border:1px solid #1c3a59;border-radius:15px;padding:16px;min-width:0;box-shadow:0 9px 25px #00000016}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid #1d3854;margin-bottom:10px}
+.panel-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px}
+.panel-title i{font-style:normal;color:#22aaff;font-size:17px}
+.select{background:#102c4a;color:#c7d7e8;border:1px solid #2b4c6b;border-radius:20px;padding:6px 10px;font-size:10px;outline:none;cursor:pointer}
+.machine-table{width:100%;border-collapse:collapse;font-size:11px}
+.machine-table th{text-align:left;color:#8fa8c3;font-weight:600;padding:8px 5px}
+.machine-table td{padding:11px 5px;border-top:1px solid #1a3450;white-space:nowrap}
+.machine-table tbody tr{cursor:pointer;transition:background .1s}
+.machine-table tr:hover{background:#17345266}
+.machine-table tr.selected{background:#173e6399;box-shadow:inset 3px 0 0 #20baff}
+.machine-name{font-weight:600}
+.status{font-size:10px;font-weight:650}
+.status:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.ok{color:var(--green)}
+.ok:before{background:var(--green)}
+.warn{color:var(--amber)}
+.warn:before{background:var(--amber)}
+.critical{color:var(--red)}
+.critical:before{background:var(--red)}
+.health{color:#d5e4f4}
+.mini-bars{display:flex;align-items:end;gap:3px;height:27px;width:55px}
+.mini-bars b{display:block;flex:1;border-radius:3px 3px 0 0;background:#159cff;opacity:.85;transition:height .15s ease-out;will-change:height}
+.monitor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0 18px}
+.metric{background:#0b1d33;border:1px solid #1c3d5e;border-radius:11px;padding:11px 6px;text-align:center;transition:border-color .1s}
+.metric .symbol{font-size:17px}
+.metric strong{display:block;font-size:18px;margin:4px 0 1px;font-variant-numeric:tabular-nums}
+.metric small{font-size:9px;color:#9eb4cc}
+.metric.temp .symbol{color:var(--amber)}
+.metric.vib .symbol{color:#1ea9ff}
+.metric.press .symbol{color:var(--green)}
+.metric.rpm .symbol{color:var(--purple)}
+.chart-legend{display:flex;justify-content:flex-end;align-items:center;gap:13px;color:#a9bed4;font-size:10px;margin:0 0 8px}
+.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.bar-chart{height:135px;display:flex;align-items:end;justify-content:space-around;gap:9px;padding:8px 5px 0;border-bottom:1px solid #31506c;background:repeating-linear-gradient(to bottom,transparent 0,transparent 32px,#1a3550 33px,#1a3550 34px);position:relative}
+.bar-group{height:100%;display:flex;align-items:end;gap:4px;position:relative;flex:1;justify-content:center}
+.bar{width:min(17px,34%);border-radius:5px 5px 0 0;min-height:3px;transition:height .18s cubic-bezier(0,0,.2,1);will-change:height}
+.bar.orange{background:linear-gradient(#ffbf4d,#e98708)}
+.bar.blue{background:linear-gradient(#42c5ff,#0879df)}
+.bar.green{background:linear-gradient(#45efaa,#0b9b68)}
+.bar.purple{background:linear-gradient(#c18aff,#7741dc)}
+.bar-label{position:absolute;bottom:-19px;font-size:9px;color:#91a9c2;white-space:nowrap}
+.alerts{display:grid;gap:0}
+.alert{display:grid;grid-template-columns:30px 1fr auto;gap:9px;padding:13px 0;border-bottom:1px solid #1c3854;align-items:start;transition:background .1s}
+.alert:hover{background:#112a4733}
+.alert:last-child{border:0}
+.alert-icon{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:#51232d}
+.alert.warning .alert-icon{background:#513a17}
+.alert.info .alert-icon{background:#123e65}
+.alert strong{font-size:11px;display:block;margin:1px 0 4px}
+.alert p{font-size:10px;color:#a8bed5;margin:0;line-height:1.5}
+.alert time{font-size:9px;color:#9ab0c7;white-space:nowrap}
+.bottom-grid{display:grid;grid-template-columns:1.25fr 1fr .85fr;gap:14px;margin-top:14px}
+.health-bars{display:grid;gap:12px;margin-top:15px}
+.health-row{display:grid;grid-template-columns:105px 1fr 34px;align-items:center;gap:10px;font-size:10px;color:#b9cce0}
+.track{height:10px;border-radius:10px;background:#1a3551;overflow:hidden}
+.fill{height:100%;border-radius:10px;transition:width .15s ease-out;will-change:width}
+.fill.blue{background:linear-gradient(90deg,#0878db,#39c8ff)}
+.fill.green{background:linear-gradient(90deg,#0c9d69,#38e8a4)}
+.fill.orange{background:linear-gradient(90deg,#d87b08,#ffc04a)}
+.fill.purple{background:linear-gradient(90deg,#7140cf,#bd83ff)}
+.health-row b{font-size:10px;text-align:right}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:17px}
+.quick{background:#0c3156;border:1px solid #14518a;border-radius:12px;padding:14px 6px;text-align:center;cursor:pointer;color:white;transition:transform .1s,filter .1s;will-change:transform}
+.quick:hover{transform:translateY(-2px);filter:brightness(1.2);border-color:#20baff}
+.quick:nth-child(2){background:#0b3d35;border-color:#146a55}
+.quick:nth-child(3){background:#30205b;border-color:#593a9b}
+.quick:nth-child(4){background:#4b3015;border-color:#80501d}
+.quick .qico{font-size:22px;display:block;margin-bottom:8px}
+.quick span{font-size:10px;line-height:1.35}
+.tip{background:linear-gradient(135deg,#133a5d,#10233d);border:1px solid #2b587c}
+.tip h3{font-size:13px;margin:0 0 10px}
+.tip p{font-size:11px;color:#c2d2e2;line-height:1.6;margin:0 0 14px}
+.tip .btn{background:#f5a51c;color:#172033;box-shadow:none}
+.footer{color:#67829e;text-align:center;font-size:10px;margin-top:20px}
+
+@media(max-width:1150px){.app{grid-template-columns:205px 1fr}.content-grid{grid-template-columns:1fr 1fr}.alerts-panel{grid-column:1/-1}.alerts{grid-template-columns:repeat(3,1fr);gap:12px}.alert{border-bottom:0;border-right:1px solid #1c3854;padding-right:10px}.bottom-grid{grid-template-columns:1fr 1fr}.tip{grid-column:1/-1}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px;border-right:0;border-bottom:1px solid #17416a}.brand{padding:0 4px}.nav{display:flex;overflow-x:auto;gap:5px}.nav a{padding:9px 11px;white-space:nowrap;font-size:12px}.nav .ico{font-size:15px}.side-status{display:none}.main{padding:16px 13px}.topbar{margin-bottom:14px}.search{width:65%}.profile div:last-child{display:none}.hero{padding:20px;min-height:175px}.hero h1{max-width:70%}.hero p{max-width:70%;font-size:12px}.health-pill{right:12px;top:18px;padding:9px}.health-ring{width:39px;height:39px}.health-ring:before{width:28px;height:28px}.health-pill strong{font-size:17px}.health-pill small,.health-pill em{font-size:9px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:12px 10px}.stat strong{font-size:20px}.stat span{font-size:10px}.stat small{display:none}.content-grid,.bottom-grid{grid-template-columns:1fr}.alerts-panel,.tip{grid-column:auto}.alerts{grid-template-columns:1fr;gap:0}.alert{border-right:0;border-bottom:1px solid #1c3854}.machine-table{font-size:10px}.machine-table td{padding:9px 3px}.monitor-grid{gap:5px}.metric strong{font-size:15px}.quick-grid{gap:6px}.quick{padding:12px 3px}.health-row{grid-template-columns:90px 1fr 30px}#backendStatus{display:none}#syncBackendBtn{font-size:10px;padding:8px 10px}}
+@media(max-width:390px){.nav a{font-size:0;gap:0}.nav .ico{font-size:17px}.hero h1{font-size:23px}.health-pill{transform:scale(.88);transform-origin:top right}.stat-icon{width:35px;height:35px}.machine-table th:nth-child(3),.machine-table td:nth-child(3){display:none}}
+
+.repair-panel{margin-top:14px}.repair-layout{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}.repair-controls{background:#0a1d33;border:1px solid #1d3d5b;border-radius:12px;padding:14px}.repair-controls label{display:block;font-size:11px;color:#a9bed5;margin-bottom:8px}.repair-controls select{width:100%;background:#102c4a;color:#eaf4ff;border:1px solid #315574;border-radius:9px;padding:10px;font-size:12px;outline:none}.repair-status{display:inline-flex;align-items:center;gap:7px;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:700;margin-top:12px;background:#4b202b;color:#ff8791}.repair-status.warn{background:#4c391b;color:#ffc15b}.repair-status.ok{background:#0c3d35;color:#5ce7ae}.repair-summary{font-size:12px;line-height:1.6;color:#c4d5e7;margin:10px 0 0}.repair-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.repair-card{background:#0b1e34;border:1px solid #1d3b59;border-radius:12px;padding:13px}.repair-card h4{font-size:11px;margin:0 0 8px;color:#62caff}.repair-card p,.repair-card li{font-size:10px;line-height:1.55;color:#b8cbe0}.repair-card p{margin:0}.repair-card ul{margin:0;padding-left:16px}.repair-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:#382d18;border:1px solid #73511e;color:#f6d08b;font-size:10px;line-height:1.55}.repair-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.repair-actions .btn{font-size:10px}.repair-actions .btn.secondary{color:#dcecff}
+@media(max-width:760px){.repair-layout{grid-template-columns:1fr}.repair-cards{grid-template-columns:1fr}}
+
+/* High-speed Modal Framework */
+.modal-overlay{position:fixed;inset:0;background:rgba(3,10,22,0.85);backdrop-filter:blur(4px);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal-box{background:linear-gradient(145deg,#0e233d,#09182b);border:1px solid #234f78;border-radius:16px;width:min(620px,94vw);max-height:86vh;overflow-y:auto;padding:22px 24px;box-shadow:0 20px 48px rgba(0,0,0,0.6);color:var(--white);position:relative;animation:modalpop .09s ease-out;will-change:transform,opacity}
+@keyframes modalpop{from{opacity:0;transform:scale(0.97)}to{opacity:1;transform:scale(1)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #1c3d61;margin-bottom:16px}
+.modal-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px}
+.modal-close{background:transparent;border:0;color:#91a9c2;font-size:22px;cursor:pointer;line-height:1;padding:0 5px;transition:color .08s}
+.modal-close:hover{color:white}
+.modal-body{font-size:12px;line-height:1.6;color:#c0d3e8}
+.modal-body p{margin:0 0 12px}
+.modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.modal-card{background:#091d33;border:1px solid #1c3b5d;border-radius:10px;padding:12px}
+.modal-card h5{margin:0 0 6px;color:#60c8ff;font-size:11px}
+.modal-card strong{font-size:15px;display:block}
+.modal-checklist{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.modal-checklist li{display:flex;align-items:flex-start;gap:10px;background:#091b30;border:1px solid #1a3858;padding:10px 12px;border-radius:8px;font-size:11px;cursor:pointer}
+.modal-checklist input[type="checkbox"]{margin-top:2px;accent-color:#20baff;width:15px;height:15px;cursor:pointer}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid #1c3d61}
+.toast{position:fixed;bottom:24px;right:24px;background:#0e2848;border:1px solid #20baff;color:white;padding:10px 16px;border-radius:10px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,0.4);z-index:10000;display:none;align-items:center;gap:10px}
+.toast.show{display:flex;animation:toastpop .12s ease-out}
+@keyframes toastpop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.speed-pill{display:inline-flex;align-items:center;gap:4px;background:#0d2644;border:1px solid #214f7b;border-radius:14px;padding:2px 8px;font-size:10px;color:#85c7ff;cursor:pointer;transition:background .1s}
+.speed-pill:hover{background:#133c6a;color:white}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand" onclick="location.hash='#dashboard'"><div class="brand-mark">⚙</div><div><strong style="font-size:14px;line-height:1.2;display:block">Machine Predictive Maintenance</strong><small>PREDICT · PREVENT · PERFORM</small></div></div>
+  <nav class="nav">
+    <a class="active" href="#dashboard" onclick="navigateSidebar(event, 'dashboard')"><span class="ico">⌂</span>Dashboard</a>
+    <a href="#machines" onclick="navigateSidebar(event, 'machines')"><span class="ico">⚙</span>Machines</a>
+    <a href="#analytics" onclick="navigateSidebar(event, 'analytics')"><span class="ico">▥</span>Analytics</a>
+    <a href="#alerts" onclick="openAlertsModal(event)"><span class="ico">♧</span>Alerts <b class="count">3</b></a>
+    <a href="#reports" onclick="openReportsModal(event)"><span class="ico">▤</span>Reports</a>
+    <a href="#settings" onclick="openSettingsModal(event)"><span class="ico">☷</span>Settings</a>
+    <a href="#help" onclick="openHelpModal(event)"><span class="ico">ⓘ</span>Help</a>
+  </nav>
+  <div class="side-status" onclick="openStatusModal()"><strong><span class="dot"></span>Factory Operating Normally</strong><p>All systems are being monitored in real time.</p></div>
+</aside>
+<main class="main" id="dashboard">
+  <header class="topbar">
+    <label class="search">⌕ <input id="searchInput" placeholder="Search machine, alert or report..." /></label>
+    <div class="top-right">
+      <span id="backendStatus" style="color:#35dfa0"><span class="dot" style="display:inline-block;width:7px;height:7px;background:#35dfa0;border-radius:50%"></span> Live Simulation</span>
+      <button class="btn" id="syncBackendBtn" type="button" style="padding:8px 12px;font-size:11px" onclick="syncWithSNSBackend()">Connect / Sync</button>
+      <span class="bell" onclick="openAlertsModal(event)">♧</span>
+      <div class="profile" onclick="openProfileModal()"><div class="avatar">AS</div><div><b>Admin</b><small>Factory Manager</small></div>⌄</div>
+    </div>
+  </header>
+  <section class="hero"><div class="eyebrow">Factory intelligence platform</div><h1>AI-Powered<br><span>Predictive Maintenance</span></h1><p>Smarter insights. Higher uptime. Better performance.</p><div class="hero-actions"><button class="btn" onclick="document.querySelectornavigateSidebar(event, 'analytics')">View Analytics →</button><button class="btn secondary" onclick="openStatusModal()">System Status</button></div><div class="health-pill"><div class="health-ring"></div><div><strong>98.7%</strong><small>Overall Health</small><em>↑ 1.2% this week</em></div></div></section>
+  <section class="stats">
+    <div class="stat"><div class="stat-icon">▦</div><div><strong>12</strong><span>Total Machines</span></div><small>In service</small></div>
+    <div class="stat"><div class="stat-icon">✓</div><div><strong>10</strong><span>Healthy Machines</span></div><small>83.3%</small></div>
+    <div class="stat"><div class="stat-icon">⚠</div><div><strong>1</strong><span>Needs Attention</span></div><small>Review</small></div>
+    <div class="stat"><div class="stat-icon">!</div><div><strong>1</strong><span>Critical Alerts</span></div><small>Urgent</small></div>
+  </section>
+  <section class="content-grid">
+    <article class="panel" id="machines">
+      <div class="panel-head"><div class="panel-title"><i>▥</i>Machine Overview</div><select class="select" id="overviewTimeframe" onchange="filterTimeframe(this.value)"><option value="24">Last 24 Hours</option><option value="7">Last 7 Days</option><option value="30">Last 30 Days</option></select></div>
+      <table class="machine-table" id="machineTable">
+        <thead><tr><th>Machine</th><th>Status</th><th>Health</th><th>Activity</th></tr></thead>
+        <tbody>
+          <tr onclick="selectMachineRow('cnc')" data-id="cnc"><td class="machine-name">CNC Machine #M-001</td><td><span class="status ok">Healthy</span></td><td class="health">96%</td><td><div class="mini-bars"> <b style="height:40%"></b><b style="height:60%"></b><b style="height:52%"></b><b style="height:82%"></b><b style="height:72%"></b></div></td></tr>
+          <tr onclick="selectMachineRow('conveyor')" data-id="conveyor"><td class="machine-name">Conveyor Belt #M-002</td><td><span class="status ok">Healthy</span></td><td class="health">93%</td><td><div class="mini-bars"><b style="height:35%"></b><b style="height:55%"></b><b style="height:48%"></b><b style="height:75%"></b><b style="height:85%"></b></div></td></tr>
+          <tr onclick="selectMachineRow('compressor')" data-id="compressor"><td class="machine-name">Air Compressor #M-003</td><td><span class="status warn">Check Soon</span></td><td class="health">78%</td><td><div class="mini-bars"><b style="height:48%;background:#ffad28"></b><b style="height:65%;background:#ffad28"></b><b style="height:57%;background:#ffad28"></b><b style="height:78%;background:#ffad28"></b><b style="height:62%;background:#ffad28"></b></div></td></tr>
+          <tr onclick="selectMachineRow('pump')" data-id="pump" class="selected"><td class="machine-name">Water Pump #M-004</td><td><span class="status critical">Critical</span></td><td class="health">65%</td><td><div class="mini-bars"><b style="height:60%;background:#ff4d5d"></b><b style="height:72%;background:#ff4d5d"></b><b style="height:67%;background:#ff4d5d"></b><b style="height:82%;background:#ff4d5d"></b><b style="height:75%;background:#ff4d5d"></b></div></td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="panel" id="analytics">
+      <div class="panel-head">
+        <div class="panel-title"><i>⌁</i>Real-Time Monitor</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="speed-pill" onclick="toggleTelemetrySpeed()" id="speedToggle" title="Click to change rate">⚡ 1s Fast</span>
+          <span id="telemetrySource" style="font-size:10px;color:var(--green);cursor:pointer" onclick="toggleTelemetrySimulation()" title="Click to pause/resume">● Live</span>
+        </div>
+      </div>
+      <div class="monitor-grid">
+        <div class="metric temp"><div class="symbol">♨</div><strong id="metricTemp">72.0°C</strong><small>Temperature</small></div>
+        <div class="metric vib"><div class="symbol">∿</div><strong id="metricVib">2.1</strong><small>Vibration mm/s</small></div>
+        <div class="metric press"><div class="symbol">✣</div><strong id="metricPress">4.8</strong><small>Pressure bar</small></div>
+        <div class="metric rpm"><div class="symbol">✧</div><strong id="metricRpm">1450</strong><small>RPM</small></div>
+      </div>
+      <div class="chart-legend"><span><i class="legend-dot" style="background:var(--amber)"></i>Temperature</span><span><i class="legend-dot" style="background:var(--blue)"></i>Vibration</span></div>
+      <div class="bar-chart" id="sensorBarChart" aria-label="Temperature and vibration readings">
+        <div class="bar-group"><div class="bar orange" style="height:56%"></div><div class="bar blue" style="height:38%"></div><span class="bar-label">9 AM</span></div>
+        <div class="bar-group"><div class="bar orange" style="height:72%"></div><div class="bar blue" style="height:48%"></div><span class="bar-label">10 AM</span></div>
+        <div class="bar-group"><div class="bar orange" style="height:62%"></div><div class="bar blue" style="height:51%"></div><span class="bar-label">11 AM</span></div>
+        <div class="bar-group"><div class="bar orange" style="height:69%"></div><div class="bar blue" style="height:44%"></div><span class="bar-label">12 PM</span></div>
+        <div class="bar-group"><div class="bar orange" style="height:58%"></div><div class="bar blue" style="height:40%"></div><span class="bar-label">1 PM</span></div>
+      </div>
+    </article>
+    <article class="panel alerts-panel" id="alerts">
+      <div class="panel-head"><div class="panel-title"><i style="color:var(--red)">♧</i>Recent Alerts</div><a href="#alerts" onclick="openAlertsModal(event)" style="color:#20aaff;font-size:11px;text-decoration:none">View all →</a></div>
+      <div class="alerts">
+        <div class="alert"><div class="alert-icon">!</div><div><strong style="color:var(--red)">Critical Alert</strong><p>Water Pump #M-004<br>Temperature rising above 85°C</p></div><time>01:15 PM</time></div>
+        <div class="alert warning"><div class="alert-icon">⚠</div><div><strong style="color:var(--amber)">Warning</strong><p>Conveyor Belt #M-002<br>Vibration slightly high</p></div><time>12:40 PM</time></div>
+        <div class="alert info"><div class="alert-icon">i</div><div><strong style="color:#42baff">Information</strong><p>CNC Machine #M-001<br>Maintenance scheduled</p></div><time>11:30 AM</time></div>
+      </div>
+    </article>
+  </section>
+  <section class="panel repair-panel" id="repair">
+    <div class="panel-head"><div class="panel-title"><i style="color:var(--green)">🔧</i>Repair Recommendations</div><span style="font-size:10px;color:#9db4cc">Suggested next steps</span></div>
+    <div class="repair-layout">
+      <div class="repair-controls">
+        <label for="repairMachine">Select a machine to view repair guidance</label>
+        <select id="repairMachine">
+          <option value="pump" selected>Water Pump #M-004 · Critical</option>
+          <option value="compressor">Air Compressor #M-003 · Check Soon</option>
+          <option value="conveyor">Conveyor Belt #M-002 · Healthy</option>
+          <option value="cnc">CNC Machine #M-001 · Healthy</option>
+        </select>
+        <div id="repairStatus" class="repair-status">● Critical · Immediate inspection</div>
+        <p id="repairSummary" class="repair-summary">High temperature detected. Stop the pump safely and arrange an inspection before restarting.</p>
+        <div class="repair-actions"><button class="btn" onclick="window.print()">Print repair guide ↗</button><button class="btn secondary" onclick="downloadRepairGuide()">Download guide ↓</button></div>
+      </div>
+      <div>
+        <div class="repair-cards">
+          <div class="repair-card"><h4>1. Possible cause</h4><p id="repairCause">Cooling or water-flow restriction, worn bearing, seal friction, or motor misalignment.</p></div>
+          <div class="repair-card"><h4>2. Recommended checks</h4><ul id="repairChecks"><li>Check inlet filter and discharge valve for blockage.</li><li>Inspect bearing noise, leakage and coupling alignment.</li><li>Verify motor current and temperature against its manual.</li></ul></div>
+          <div class="repair-card"><h4>3. Repair action</h4><p id="repairAction">Clean the filter and restore flow if blocked; replace damaged seals or bearings only after technician confirmation. Align coupling if required.</p></div>
+          <div class="repair-card"><h4>4. Parts / tools to prepare</h4><p id="repairParts">Correct pump seal and bearing kit, filter element, alignment tool, thermometer and vibration meter. Confirm exact model before ordering.</p></div>
+        </div>
+        <div class="repair-note" id="repairSafety"><b>Safety first:</b> Isolate electrical power, apply lockout/tagout, release pressure and verify zero energy before inspection. Work must be performed by an authorised technician.</div>
+      </div>
+    </div>
+  </section>
+  <section class="bottom-grid">
+    <article class="panel">
+      <div class="panel-head"><div class="panel-title"><i>▣</i>Machine Health Trend</div><select class="select" id="period"><option value="24">24 Hours</option><option value="12">12 Hours</option><option value="6">6 Hours</option></select></div>
+      <div class="health-bars" id="healthBars">
+        <div class="health-row"><span>CNC Machine</span><div class="track"><div class="fill blue" style="width:96%"></div></div><b>96%</b></div>
+        <div class="health-row"><span>Conveyor Belt</span><div class="track"><div class="fill green" style="width:93%"></div></div><b>93%</b></div>
+        <div class="health-row"><span>Air Compressor</span><div class="track"><div class="fill orange" style="width:78%"></div></div><b>78%</b></div>
+        <div class="health-row"><span>Water Pump</span><div class="track"><div class="fill purple" style="width:65%"></div></div><b>65%</b></div>
+      </div>
+      <p style="font-size:9px;color:#7894b1;margin:14px 0 0">Average machine health · Updated every 5 minutes</p>
+    </article>
+    <article class="panel" id="reports">
+      <div class="panel-head"><div class="panel-title"><i style="color:var(--amber)">ϟ</i>Quick Actions</div></div>
+      <div class="quick-grid">
+        <button class="quick" onclick="openReportsModal()"><b class="qico">▥</b><span>View<br>Reports</span></button>
+        <button class="quick" onclick="openMaintenanceGuideModal()"><b class="qico">🔧</b><span>Maintenance<br>Guide</span></button>
+        <button class="quick" onclick="downloadReport()"><b class="qico">⇩</b><span>Download<br>Report</span></button>
+        <button class="quick" onclick="openSupportModal()"><b class="qico">◉</b><span>Contact<br>Support</span></button>
+      </div>
+    </article>
+    <article class="panel tip">
+      <div class="panel-head"><div class="panel-title"><i style="color:var(--amber)">♢</i>Safety Tip</div></div>
+      <h3>Stay safe on the factory floor</h3>
+      <p>If you see a red alert, stop the machine if safe to do so and inform your supervisor immediately. Always follow lockout/tagout procedures.</p>
+      <button class="btn" onclick="openSafetyModal()">Safety Checklist →</button>
+    </article>
+  </section>
+  <div class="footer">© 2026 Machine Predictive Maintenance · Factory operations dashboard</div>
+</main>
+</div>
+
+<!-- Modal Dialogs -->
+<div class="modal-overlay" id="genericModal" onclick="closeModalOnBackdrop(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Modal Header</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalContent"></div>
+    <div class="modal-foot" id="modalFoot">
+      <button class="btn secondary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="machinaToast"></div>
+
+<script>
+// ============================================================================
+// 1. EMBEDDED CONFIGURATION (src/config/env.js)
+/**
+ * Machina Predictive Maintenance - Environment & API Configuration
+ */
+const ENV_CONFIG = {
+  // Production Webhook URL from SNS Hub AgentBuilder
+  DEFAULT_WEBHOOK_URL: 'https://api.agents.snsihub.ai/webhook/0210ba9a-3b98-49bf-9a32-6a0f13fd467b',
+  
+  // Storage key for user override
+  STORAGE_KEY_WEBHOOK: 'machina_production_webhook_url',
+  STORAGE_KEY_POLL_INTERVAL: 'machina_poll_interval_ms',
+  STORAGE_KEY_AUTO_SYNC: 'machina_auto_sync_enabled',
+  
+  // Request timeout in milliseconds
+  REQUEST_TIMEOUT_MS: 15000,
+  
+  // Default Polling cadence (15s, 30s, or 60s)
+  DEFAULT_POLL_INTERVAL_MS: 30000,
+  
+  // HTTP configuration
+  HTTP_METHOD: 'POST',
+  HEADERS: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json, text/plain, */*'
+  },
+  
+  getWebhookUrl() {
+    return localStorage.getItem(this.STORAGE_KEY_WEBHOOK) || this.DEFAULT_WEBHOOK_URL;
+  },
+  
+  setWebhookUrl(url) {
+    if (url && typeof url === 'string') {
+      localStorage.setItem(this.STORAGE_KEY_WEBHOOK, url.trim());
+    }
+  },
+  
+  getPollInterval() {
+    const val = localStorage.getItem(this.STORAGE_KEY_POLL_INTERVAL);
+    return val ? parseInt(val, 10) : this.DEFAULT_POLL_INTERVAL_MS;
+  },
+  
+  setPollInterval(ms) {
+    localStorage.setItem(this.STORAGE_KEY_POLL_INTERVAL, String(ms));
+  }
+};
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = ENV_CONFIG;
+}
+
+
+// ============================================================================
+// 2. EMBEDDED PRODUCTION API SERVICE (src/services/api.js)
+// ============================================================================
+/**
+ * Machina Predictive Maintenance - Production API Integration Service
+ * Handles all communication, parsing, error handling, and data normalization
+ * for the production AI webhook: https://api.agents.snsihub.ai/webhook/0210ba9a-3b98-49bf-9a32-6a0f13fd467b
+ */
+
+class MachinaApiService {
+  constructor() {
+    this.config = typeof ENV_CONFIG !== 'undefined' ? ENV_CONFIG : {
+      getWebhookUrl: () => 'https://api.agents.snsihub.ai/webhook/0210ba9a-3b98-49bf-9a32-6a0f13fd467b',
+      getPollInterval: () => 30000,
+      REQUEST_TIMEOUT_MS: 15000,
+      HTTP_METHOD: 'POST',
+      HEADERS: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json, text/plain, */*'
+      }
+    };
+
+    this.status = 'DISCONNECTED'; // 'DISCONNECTED' | 'CONNECTING' | 'CONNECTED' | 'ERROR'
+    this.lastError = null;
+    this.lastSyncTimestamp = null;
+    this.pollTimer = null;
+    this.abortController = null;
+    this.subscribers = {
+      status: [],
+      data: [],
+      error: []
+    };
+  }
+
+  // Subscribe to service events
+  on(event, callback) {
+    if (this.subscribers[event]) {
+      this.subscribers[event].push(callback);
+    }
+  }
+
+  emit(event, data) {
+    if (this.subscribers[event]) {
+      this.subscribers[event].forEach(cb => {
+        try { cb(data); } catch (e) { console.error(`[MachinaApi] Event ${event} error:`, e); }
+      });
+    }
+  }
+
+  setStatus(newStatus, detail = null) {
+    this.status = newStatus;
+    if (detail) this.lastError = detail;
+    this.emit('status', { status: this.status, detail: this.lastError, timestamp: new Date() });
+  }
+
+  /**
+   * Helper: extract first defined key from an object
+   */
+  firstDefined(obj, keys) {
+    if (!obj || typeof obj !== 'object') return undefined;
+    for (const key of keys) {
+      if (obj[key] !== undefined && obj[key] !== null) return obj[key];
+    }
+    return undefined;
+  }
+
+  /**
+   * Deep recursive parser for AI agent outputs:
+   * Handles direct JSON, stringified JSON, markdown code blocks, and nested responses.
+   */
+  parseResponseData(raw) {
+    let current = raw;
+    for (let depth = 0; depth < 5; depth++) {
+      if (typeof current === 'string') {
+        const trimmed = current.trim();
+        // Check for markdown code fences: ```json ... ```
+        const fenceMatch = trimmed.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+        if (fenceMatch && fenceMatch[1]) {
+          try {
+            current = JSON.parse(fenceMatch[1]);
+            continue;
+          } catch (e) {}
+        }
+        // Direct parse
+        try {
+          current = JSON.parse(trimmed);
+          continue;
+        } catch (e) {}
+        // Substring extract { ... }
+        const start = trimmed.indexOf('{');
+        const end = trimmed.lastIndexOf('}');
+        if (start >= 0 && end > start) {
+          try {
+            current = JSON.parse(trimmed.slice(start, end + 1));
+            continue;
+          } catch (e) {}
+        }
+        return { message: trimmed };
+      }
+      if (current && typeof current === 'object') {
+        const next = current.data ?? current.output ?? current.response ?? current.result ?? current.text;
+        if (next !== undefined && typeof next === 'string') {
+          current = next;
+          continue;
+        }
+      }
+      break;
+    }
+    return current && typeof current === 'object' ? current : { message: String(current ?? '') };
+  }
+
+  /**
+   * Builds the dual-mode request payload:
+   * Provides structured machine sensor inputs for MAINTAIN AI validation code
+   * alongside chatInput for general LLM agent orchestrators.
+   */
+  buildRequestPayload(targetMachine = null) {
+    const timestamp = new Date().toISOString();
+    
+    // Machine sensor mapping
+    const machineCatalog = {
+      pump: { id: 'Water Pump #M-004', type: 'Water Pump', temp: 86.4, vib: 3.4, press: 4.8, rpm: 1450, current: 18.2 },
+      compressor: { id: 'Air Compressor #M-003', type: 'Air Compressor', temp: 68.0, vib: 2.8, press: 7.2, rpm: 1750, current: 22.0 },
+      conveyor: { id: 'Conveyor Belt #M-002', type: 'Conveyor Belt', temp: 38.0, vib: 1.4, press: 2.1, rpm: 920, current: 8.5 },
+      cnc: { id: 'CNC Machine #M-001', type: 'CNC Machine', temp: 42.0, vib: 0.8, press: 6.0, rpm: 3200, current: 14.0 }
+    };
+
+    const sel = targetMachine ? (machineCatalog[targetMachine] || machineCatalog['pump']) : machineCatalog['pump'];
+
+    return {
+      machine_id: sel.id,
+      machine_type: sel.type,
+      timestamp: timestamp,
+      sensors: {
+        temperature_c: sel.temp,
+        vibration_rms_mm_s: sel.vib,
+        current_a: sel.current
+      },
+      sensor_locations: {
+        temperature: 'drive_bearing',
+        vibration: 'housing_casing',
+        current: 'main_power_lead'
+      },
+      chatInput: `Fetch latest predictive maintenance dashboard data for ${sel.id}. Return structured JSON with machines, telemetry, alerts, and overallHealth.`
+    };
+  }
+
+  /**
+   * Main synchronization call to production backend webhook
+   */
+  async sync(targetMachine = null) {
+    const url = this.config.getWebhookUrl();
+    this.setStatus('CONNECTING', `Connecting to production endpoint: ${url}`);
+
+    if (this.abortController) {
+      this.abortController.abort();
+    }
+    this.abortController = new AbortController();
+    const timeoutId = setTimeout(() => this.abortController.abort(), this.config.REQUEST_TIMEOUT_MS);
+
+    try {
+      const payload = this.buildRequestPayload(targetMachine);
+      
+      const response = await fetch(url, {
+        method: this.config.HTTP_METHOD,
+        headers: this.config.HEADERS,
+        body: JSON.stringify(payload),
+        signal: this.abortController.signal
+      });
+
+      clearTimeout(timeoutId);
+
+      const responseText = await response.text();
+
+      if (!response.ok) {
+        let errDetail = `HTTP ${response.status} ${response.statusText}`;
+        try {
+          const errJson = JSON.parse(responseText);
+          if (errJson.error) errDetail += `: ${errJson.error}`;
+          if (errJson.message) errDetail += `: ${errJson.message}`;
+        } catch (e) {
+          if (responseText) errDetail += `: ${responseText.slice(0, 160)}`;
+        }
+        throw new Error(errDetail);
+      }
+
+      const parsedData = this.parseResponseData(responseText);
+      this.lastSyncTimestamp = new Date();
+      this.setStatus('CONNECTED');
+      this.emit('data', parsedData);
+      return { success: true, data: parsedData, raw: responseText };
+
+    } catch (err) {
+      clearTimeout(timeoutId);
+      const isTimeout = err.name === 'AbortError';
+      const errorMessage = isTimeout 
+        ? `Request timed out after ${this.config.REQUEST_TIMEOUT_MS / 1000}s`
+        : (err.message || 'Network connection failed');
+
+      console.error('[MachinaApi] Production Backend Sync Error:', errorMessage);
+      this.setStatus('ERROR', errorMessage);
+      this.emit('error', { error: errorMessage, isTimeout });
+      return { success: false, error: errorMessage };
+    }
+  }
+
+  /**
+   * Maps actual production backend data to Dashboard UI components
+   */
+  mapBackendDataToUI(data, targetMachine = null) {
+    if (!data || typeof data !== 'object') data = {};
+
+    const machineCatalog = {
+      pump: { id: 'pump', name: 'Water Pump #M-004', type: 'Water Pump', temp: 86.4, vib: 3.4, press: 4.8, rpm: 1450, status: 'Critical', health: '65%' },
+      compressor: { id: 'compressor', name: 'Air Compressor #M-003', type: 'Air Compressor', temp: 68.0, vib: 2.8, press: 7.2, rpm: 1750, status: 'Check Soon', health: '78%' },
+      conveyor: { id: 'conveyor', name: 'Conveyor Belt #M-002', type: 'Conveyor Belt', temp: 38.0, vib: 1.4, press: 2.1, rpm: 920, status: 'Healthy', health: '93%' },
+      cnc: { id: 'cnc', name: 'CNC Machine #M-001', type: 'CNC Machine', temp: 42.0, vib: 0.8, press: 6.0, rpm: 3200, status: 'Healthy', health: '96%' }
+    };
+    const selKey = targetMachine || (typeof document !== 'undefined' && document.getElementById('repairMachine') ? document.getElementById('repairMachine').value : 'pump');
+    const sel = machineCatalog[selKey] || machineCatalog['pump'];
+
+    const mapped = {};
+
+    // 1. Overall Health
+    const overall = this.firstDefined(data, ['overallHealth', 'overall_health', 'healthScore', 'plantHealth']);
+    if (overall !== undefined) {
+      const val = parseFloat(String(overall).replace('%', ''));
+      if (!isNaN(val)) {
+        mapped.overallHealth = val;
+      }
+    }
+
+    // 2. Machine Counts / Statistics
+    const stats = this.firstDefined(data, ['statistics', 'counts', 'stats']) || {};
+    const total = this.firstDefined(data, ['totalMachines', 'total_machines']) ?? stats.total;
+    const healthy = this.firstDefined(data, ['healthyMachines', 'healthy_machines']) ?? stats.healthy;
+    const attention = this.firstDefined(data, ['needsAttention', 'needs_attention']) ?? stats.warning;
+    const critical = this.firstDefined(data, ['criticalAlerts', 'critical_alerts']) ?? stats.critical;
+
+    if (total !== undefined) mapped.totalMachines = total;
+    if (healthy !== undefined) mapped.healthyMachines = healthy;
+    if (attention !== undefined) mapped.needsAttention = attention;
+    if (critical !== undefined) mapped.criticalAlerts = critical;
+
+    // 3. Real-Time Telemetry Metrics
+    const telemetry = this.firstDefined(data, ['telemetry', 'readings', 'sensorData', 'sensors']) || data;
+    const temp = this.firstDefined(telemetry, ['temperature_c', 'temperature', 'temp']);
+    const vib = this.firstDefined(telemetry, ['vibration_rms_mm_s', 'vibration', 'vib']);
+    const press = this.firstDefined(telemetry, ['pressure_bar', 'pressure', 'press']);
+    const rpm = this.firstDefined(telemetry, ['rpm', 'motorRpm']);
+
+    mapped.temperature = (temp !== undefined && temp !== null) ? temp : sel.temp;
+    mapped.vibration = (vib !== undefined && vib !== null) ? vib : sel.vib;
+    mapped.pressure = (press !== undefined && press !== null) ? press : sel.press;
+    mapped.rpm = (rpm !== undefined && rpm !== null) ? rpm : sel.rpm;
+    mapped.activeMachine = sel;
+
+    // 4. Machine Overview Table
+    const machineList = this.firstDefined(data, ['machines', 'machineData', 'fleet', 'assets']);
+    if (Array.isArray(machineList) && machineList.length > 0) {
+      mapped.machines = machineList.map((m, idx) => ({
+        id: this.firstDefined(m, ['id', 'machine_id']) || `M-00${idx + 1}`,
+        name: this.firstDefined(m, ['name', 'machineName', 'machine']) || `Machine #${idx + 1}`,
+        status: String(this.firstDefined(m, ['status', 'healthStatus']) || 'Healthy'),
+        health: this.firstDefined(m, ['health', 'healthScore']) || '90%'
+      }));
+    }
+
+    // 5. Recent Alerts
+    const alertList = this.firstDefined(data, ['alerts', 'recentAlerts', 'notifications']);
+    if (Array.isArray(alertList)) {
+      mapped.alerts = alertList.map(a => ({
+        severity: String(this.firstDefined(a, ['severity', 'level', 'type']) || 'info').toLowerCase(),
+        title: this.firstDefined(a, ['title', 'severity', 'level']) || 'Alert',
+        machine: this.firstDefined(a, ['machine', 'machineName', 'asset']) || '',
+        message: this.firstDefined(a, ['message', 'description', 'evidence', 'fault_explanation']) || '',
+        time: this.firstDefined(a, ['time', 'timestamp', 'createdAt']) || 'Just now'
+      }));
+    }
+
+    // 6. Repair Recommendations (from AI Maintenance Expert / Localisation Agent)
+    const faultExp = this.firstDefined(data, ['fault_explanation', 'problem', 'cause', 'fault']);
+    const suspComp = this.firstDefined(data, ['suspected_component', 'component', 'affected_component']);
+    const inspSteps = this.firstDefined(data, ['inspection_steps', 'checks', 'recommended_checks']);
+    const maintRec = this.firstDefined(data, ['maintenance_recommendations', 'action', 'repair_actions']);
+    const urgency = this.firstDefined(data, ['urgency', 'severity', 'priority']);
+
+    if (faultExp || inspSteps || maintRec) {
+      mapped.repairGuidance = {
+        summary: faultExp || 'Backend diagnostics received.',
+        cause: suspComp ? `Suspected component: ${suspComp}. ${faultExp || ''}` : faultExp,
+        checks: Array.isArray(inspSteps) ? inspSteps : (inspSteps ? [inspSteps] : []),
+        action: Array.isArray(maintRec) ? maintRec.join('. ') : (maintRec || 'Follow technician inspection SOP.'),
+        urgency: urgency || 'Normal'
+      };
+    }
+
+    // 7. Hourly Bar Chart Data
+    const chartReadings = this.firstDefined(data, ['chart', 'hourlyReadings', 'trendData']);
+    if (Array.isArray(chartReadings) && chartReadings.length > 0) {
+      mapped.chart = chartReadings;
+    }
+
+    return mapped;
+  }
+
+  /**
+   * Start periodic background polling if configured
+   */
+  startPolling(callback, intervalMs = null) {
+    this.stopPolling();
+    const interval = intervalMs || this.config.getPollInterval();
+    this.pollTimer = setInterval(async () => {
+      const res = await this.sync();
+      if (callback && typeof callback === 'function') {
+        callback(res);
+      }
+    }, interval);
+    console.log(`[MachinaApi] Polling scheduled every ${interval / 1000}s`);
+  }
+
+  stopPolling() {
+    if (this.pollTimer) {
+      clearInterval(this.pollTimer);
+      this.pollTimer = null;
+      console.log('[MachinaApi] Polling stopped');
+    }
+  }
+}
+
+// Global instance for dashboard consumption
+window.MachinaApi = new MachinaApiService();
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = MachinaApiService;
+}
+</script>
+<script>
+// Fast Search with instant DOM response
+const search = document.getElementById('searchInput');
+search.addEventListener('input', () => {
+  const q = search.value.toLowerCase().trim();
+  const trs = document.querySelectorAll('#machineTable tbody tr');
+  for (let i = 0; i < trs.length; i++) {
+    trs[i].style.display = !q || trs[i].textContent.toLowerCase().includes(q) ? '' : 'none';
+  }
+  const als = document.querySelectorAll('.alerts .alert');
+  for (let i = 0; i < als.length; i++) {
+    als[i].style.display = !q || als[i].textContent.toLowerCase().includes(q) ? '' : 'none';
+  }
+});
+
+// Period change for health bars
+document.getElementById('period').addEventListener('change', e => {
+  const v = e.target.value;
+  const rows = [
+    ['CNC Machine', 96, 'blue'],
+    ['Conveyor Belt', 93, 'green'],
+    ['Air Compressor', 78, 'orange'],
+    ['Water Pump', 65, 'purple']
+  ];
+  const scale = v === '6' ? [98, 95, 82, 70] : v === '12' ? [97, 94, 80, 68] : [96, 93, 78, 65];
+  document.getElementById('healthBars').innerHTML = rows.map((r, i) =>
+    `<div class="health-row"><span>${r[0]}</span><div class="track"><div class="fill ${r[2]}" style="width:${scale[i]}%"></div></div><b>${scale[i]}%</b></div>`
+  ).join('');
+});
+
+// Fast Timeframe selector on overview
+function filterTimeframe(v){
+  const factors = v==='7' ? [1.1, 0.9, 1.2, 0.8] : v==='30' ? [0.8, 1.3, 0.9, 1.1] : [1, 1, 1, 1];
+  const trs = document.querySelectorAll('#machineTable tbody tr');
+  for (let i = 0; i < trs.length; i++) {
+    const bars = trs[i].querySelectorAll('.mini-bars b');
+    for (let bi = 0; bi < bars.length; bi++) {
+      const base = 35 + ((bi * 13 + i * 17) % 50);
+      bars[bi].style.height = Math.min(95, Math.max(20, Math.round(base * factors[i]))) + '%';
+    }
+  }
+  showToast(`Updated activity: ${v==='24'?'24 Hours':v+' Days'}`);
+}
+
+// Repair recommendation dictionary
+const repairGuides = {
+  pump: {
+    status: '● Critical · Immediate inspection',
+    cls: '',
+    summary: 'High temperature detected. Stop the pump safely and arrange an inspection before restarting.',
+    cause: 'Cooling or water-flow restriction, worn bearing, seal friction, or motor misalignment.',
+    checks: [
+      'Check inlet filter and discharge valve for blockage.',
+      'Inspect bearing noise, leakage and coupling alignment.',
+      'Verify motor current and temperature against its manual.'
+    ],
+    action: 'Clean the filter and restore flow if blocked; replace damaged seals or bearings only after technician confirmation. Align coupling if required.',
+    parts: 'Correct pump seal and bearing kit, filter element, alignment tool, thermometer and vibration meter. Confirm exact model before ordering.',
+    safety: 'Safety first: Isolate electrical power, apply lockout/tagout, release pressure and verify zero energy before inspection. Work must be performed by an authorised technician.'
+  },
+  compressor: {
+    status: '● Warning · Plan maintenance',
+    cls: 'warn',
+    summary: 'Vibration is above its normal level. Schedule an inspection and avoid prolonged heavy loading until checked.',
+    cause: 'Loose mounting bolts, worn bearings, belt tension issue, air leak or compressor/motor misalignment.',
+    checks: [
+      'Check foundation bolts and guards for looseness.',
+      'Inspect belt condition/tension and listen for bearing noise.',
+      'Check air filter, intake and leaks; compare vibration with the maker limit.'
+    ],
+    action: 'Tighten fasteners to the specified torque, correct belt tension or alignment, and replace worn components after inspection. Drain condensate as specified.',
+    parts: 'Manufacturer-approved belt, air filter, bearing kit if confirmed, torque wrench and vibration meter.',
+    safety: 'Safety first: Shut down, isolate and lock out power. Depressurise the receiver and lines fully before opening any part of the air system.'
+  },
+  conveyor: {
+    status: '● Healthy · Preventive care',
+    cls: 'ok',
+    summary: 'No active fault is shown. Keep to routine checks to prevent unexpected downtime.',
+    cause: 'Potential future wear points include belt tracking, roller bearings, tension and material build-up.',
+    checks: [
+      'Inspect belt edges, splice and tracking during a safe shutdown.',
+      'Check rollers and bearings for unusual noise or heat.',
+      'Review belt tension and remove material build-up using approved procedures.'
+    ],
+    action: 'Adjust tracking and tension to the manufacturer specification. Replace damaged belt sections or rollers if inspection confirms wear.',
+    parts: 'Correct belt/ splice kit, compatible rollers or bearings if required, cleaning tools and alignment gauge.',
+    safety: 'Safety first: Never reach near a moving belt. Isolate and lock out the conveyor before cleaning, adjustment or repair.'
+  },
+  cnc: {
+    status: '● Healthy · Preventive care',
+    cls: 'ok',
+    summary: 'No active fault is shown. Maintain accuracy with scheduled cleaning, lubrication and calibration.',
+    cause: 'Common wear areas include guides, spindle bearings, coolant system, filters and lubrication lines.',
+    checks: [
+      'Check lubrication and coolant levels/flow.',
+      'Inspect filters, way covers and chip build-up.',
+      'Review spindle noise, tool runout and calibration records.'
+    ],
+    action: 'Clean and replenish approved fluids, replace clogged filters, and arrange spindle or axis calibration if measurements are outside specification.',
+    parts: 'Machine-approved lubricant/coolant, filters, cleaning kit and calibration tools specified by the OEM.',
+    safety: 'Safety first: Stop the cycle, isolate energy sources and follow the machine-specific lockout procedure before entering the work envelope.'
+  }
+};
+
+function renderRepairGuide() {
+  const g = repairGuides[document.getElementById('repairMachine').value];
+  const status = document.getElementById('repairStatus');
+  status.textContent = g.status;
+  status.className = 'repair-status ' + g.cls;
+  document.getElementById('repairSummary').textContent = g.summary;
+  document.getElementById('repairCause').textContent = g.cause;
+  document.getElementById('repairChecks').innerHTML = g.checks.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('repairAction').textContent = g.action;
+  document.getElementById('repairParts').textContent = g.parts;
+  document.getElementById('repairSafety').innerHTML = '<b>Safety first:</b> ' + g.safety.replace(/^Safety first:\s*/, '');
+}
+document.getElementById('repairMachine').addEventListener('change', () => {
+  renderRepairGuide();
+  const selId = document.getElementById('repairMachine').value;
+  const trs = document.querySelectorAll('#machineTable tbody tr');
+  for (let i = 0; i < trs.length; i++) {
+    trs[i].classList.toggle('selected', trs[i].getAttribute('data-id') === selId);
+  }
+  if (typeof MachinaApi !== 'undefined' && typeof updateDashboardFromBackend === 'function') {
+    const mapped = MachinaApi.mapBackendDataToUI(MachinaApi.lastData || {}, selId);
+    if (mapped) updateDashboardFromBackend(mapped);
+  }
+});
+
+function selectMachineRow(id) {
+  const trs = document.querySelectorAll('#machineTable tbody tr');
+  for (let i = 0; i < trs.length; i++) {
+    trs[i].classList.toggle('selected', trs[i].getAttribute('data-id') === id);
+  }
+  const sel = document.getElementById('repairMachine');
+  sel.value = id;
+  renderRepairGuide();
+  if (typeof MachinaApi !== 'undefined' && typeof updateDashboardFromBackend === 'function') {
+    const mapped = MachinaApi.mapBackendDataToUI(MachinaApi.lastData || {}, id);
+    if (mapped) updateDashboardFromBackend(mapped);
+  }
+  document.getElementById('repair').scrollIntoView({ behavior: 'auto' });
+}
+
+function downloadRepairGuide() {
+  const id = document.getElementById('repairMachine').value,
+    g = repairGuides[id],
+    name = document.getElementById('repairMachine').selectedOptions[0].text;
+  const content = [
+    `Machine Predictive Maintenance - Repair Guidance`,
+    `Machine: ${name}`,
+    `Status: ${g.status}`,
+    `Summary: ${g.summary}`,
+    `Possible cause: ${g.cause}`,
+    'Recommended checks:',
+    ...g.checks.map(x => '- ' + x),
+    `Repair action: ${g.action}`,
+    `Parts/tools: ${g.parts}`,
+    `Safety: ${g.safety}`,
+    '',
+    `Generated: ${new Date().toLocaleString()}`,
+    'Note: Illustrative guidance only. Confirm diagnosis, OEM manual and site safety procedure with an authorised technician.'
+  ].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type: 'text/plain' }));
+  a.download = `machine-repair-guide-${id}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Repair guide downloaded');
+}
+
+function downloadReport() {
+  const csv = 'Machine,Status,Health,Temperature,Vibration,LastInspection\n' +
+    'CNC Machine #M-001,Healthy,96%,42°C,0.8 mm/s,2026-11-10\n' +
+    'Conveyor Belt #M-002,Healthy,93%,38°C,1.4 mm/s,2026-11-08\n' +
+    'Air Compressor #M-003,Check Soon,78%,68°C,2.8 mm/s,2026-11-05\n' +
+    'Water Pump #M-004,Critical,65%,86°C,3.4 mm/s,2026-11-01';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'machine-predictive-maintenance-report.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Machine report CSV downloaded');
+}
+
+// Ultra-fast live telemetry simulation engine
+let telemetryActive = true;
+let telemetrySpeed = 1000; // 1s fast default
+let telemetryTimer = null;
+const baseTelemetry = { temp: 72.0, vib: 2.1, press: 4.8, rpm: 1450 };
+
+const metricTempEl = document.getElementById('metricTemp');
+const metricVibEl = document.getElementById('metricVib');
+const metricPressEl = document.getElementById('metricPress');
+const metricRpmEl = document.getElementById('metricRpm');
+const lastBarGroupBars = document.querySelectorAll('#sensorBarChart .bar-group:last-child .bar');
+
+function runTelemetryTick() {
+  if (!telemetryActive) return;
+  const tJitter = (Math.random() * 0.8 - 0.4).toFixed(1);
+  const vJitter = (Math.random() * 0.2 - 0.1).toFixed(1);
+  const pJitter = (Math.random() * 0.1 - 0.05).toFixed(1);
+  const rJitter = Math.floor(Math.random() * 10 - 5);
+
+  const curTemp = (baseTelemetry.temp + parseFloat(tJitter)).toFixed(1);
+  const curVib = Math.max(0.5, (baseTelemetry.vib + parseFloat(vJitter))).toFixed(1);
+  const curPress = Math.max(1, (baseTelemetry.press + parseFloat(pJitter))).toFixed(1);
+  const curRpm = baseTelemetry.rpm + rJitter;
+
+  metricTempEl.textContent = curTemp + '°C';
+  metricVibEl.textContent = curVib;
+  metricPressEl.textContent = curPress;
+  metricRpmEl.textContent = curRpm;
+
+  if (lastBarGroupBars.length >= 2) {
+    const tHeight = Math.min(85, Math.max(45, Math.round(58 + (curTemp - 72) * 6)));
+    const vHeight = Math.min(70, Math.max(25, Math.round(40 + (curVib - 2.1) * 10)));
+    lastBarGroupBars[0].style.height = tHeight + '%';
+    lastBarGroupBars[1].style.height = vHeight + '%';
+  }
+}
+
+function startTelemetryTimer(ms) {
+  if (telemetryTimer) clearInterval(telemetryTimer);
+  telemetrySpeed = ms;
+  telemetryTimer = setInterval(runTelemetryTick, ms);
+}
+startTelemetryTimer(1000);
+
+function toggleTelemetrySpeed() {
+  const pill = document.getElementById('speedToggle');
+  if (telemetrySpeed === 1000) {
+    startTelemetryTimer(500);
+    pill.textContent = '⚡ 0.5s Turbo';
+    showToast('Telemetry: 0.5s Turbo Mode');
+  } else if (telemetrySpeed === 500) {
+    startTelemetryTimer(2000);
+    pill.textContent = '⚡ 2s Normal';
+    showToast('Telemetry: 2s Normal Mode');
+  } else {
+    startTelemetryTimer(1000);
+    pill.textContent = '⚡ 1s Fast';
+    showToast('Telemetry: 1s Fast Mode');
+  }
+}
+
+function toggleTelemetrySimulation() {
+  telemetryActive = !telemetryActive;
+  const badge = document.getElementById('telemetrySource');
+  if (telemetryActive) {
+    badge.textContent = '● Live';
+    badge.style.color = 'var(--green)';
+    showToast('Telemetry resumed');
+  } else {
+    badge.textContent = '⏸ Paused';
+    badge.style.color = 'var(--amber)';
+    showToast('Telemetry paused');
+  }
+}
+
+// Snappy Modal dialog system
+const modalEl = document.getElementById('genericModal');
+const modalTitleEl = document.getElementById('modalTitle');
+const modalContentEl = document.getElementById('modalContent');
+const modalFootEl = document.getElementById('modalFoot');
+
+function openModal(title, htmlContent, footHtml = null) {
+  modalTitleEl.innerHTML = title;
+  modalContentEl.innerHTML = htmlContent;
+  modalFootEl.innerHTML = footHtml || '<button class="btn secondary" onclick="closeModal()">Close</button>';
+  modalEl.classList.add('open');
+}
+
+function closeModal() {
+  modalEl.classList.remove('open');
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target === modalEl) closeModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('machinaToast');
+  t.innerHTML = `<span>✓</span> <span>${msg}</span>`;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+// Modal implementations
+function openStatusModal() {
+  const content = `
+    <p>Factory-wide status inspection for all active production lines and telemetry collectors.</p>
+    <div class="modal-grid">
+      <div class="modal-card"><h5>TELEMETRY BUS</h5><strong>Operational</strong><small style="color:var(--green)">100% telemetry uptime</small></div>
+      <div class="modal-card"><h5>OVERALL HEALTH</h5><strong>98.7%</strong><small style="color:var(--green)">+1.2% this week</small></div>
+      <div class="modal-card"><h5>TOTAL MACHINES</h5><strong>12 Units</strong><small style="color:#8fa9c6">10 Healthy · 1 Check · 1 Critical</small></div>
+      <div class="modal-card"><h5>NETWORK LATENCY</h5><strong>14 ms</strong><small style="color:var(--green)">Optimal throughput</small></div>
+    </div>
+    <div style="background:#0a1e34;border:1px solid #1a3c61;border-radius:10px;padding:12px;margin-top:10px">
+      <strong style="color:#60c8ff;font-size:11px;display:block;margin-bottom:6px">Active Diagnostics</strong>
+      <div style="font-size:11px;color:#a9bed5">Edge broker connected. Sensor polling at ${telemetrySpeed}ms intervals. Zero packet loss.</div>
+    </div>
+  `;
+  openModal('<i>🛡</i> Factory System Status', content);
+}
+
+function openReportsModal(e) {
+  if(e) e.preventDefault();
+  const content = `
+    <p>Predictive maintenance analytics, availability metrics, and historical logs across machinery.</p>
+    <div class="modal-grid">
+      <div class="modal-card"><h5>MTBF (MEAN TIME)</h5><strong>4,210 hrs</strong><small style="color:var(--green)">Exceeding SLA baseline</small></div>
+      <div class="modal-card"><h5>PLANT AVAILABILITY</h5><strong>99.4%</strong><small style="color:var(--green)">Target: 98.5%</small></div>
+      <div class="modal-card"><h5>OEE SCORE</h5><strong>88.2%</strong><small style="color:#60c8ff">World-class threshold</small></div>
+      <div class="modal-card"><h5>PREVENTED DOWNTIME</h5><strong>18.5 hrs</strong><small style="color:var(--green)">Estimated $24,500 saved</small></div>
+    </div>
+    <div style="margin-top:14px">
+      <h5 style="color:#60c8ff;margin:0 0 8px;font-size:11px">Recent Operational Logs</h5>
+      <div style="background:#081b30;border:1px solid #173656;border-radius:8px;font-size:10px;padding:10px;display:grid;gap:6px">
+        <div style="display:flex;justify-content:space-between"><span>Water Pump #M-004 overtemperature warning</span><span style="color:#ff8791">01:15 PM</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Conveyor Belt #M-002 vibration harmonic detected</span><span style="color:#ffc15b">12:40 PM</span></div>
+        <div style="display:flex;justify-content:space-between"><span>CNC Machine #M-001 automatic lubrication cycle completed</span><span style="color:#5ce7ae">11:30 AM</span></div>
+      </div>
+    </div>
+  `;
+  const foot = `
+    <button class="btn" onclick="downloadReport()">Download CSV Export ↓</button>
+    <button class="btn secondary" onclick="closeModal()">Close</button>
+  `;
+  openModal('<i>▤</i> Predictive Maintenance Reports', content, foot);
+}
+
+function openMaintenanceGuideModal() {
+  const content = `
+    <p>Factory Standard Operating Procedure (SOP) and proactive maintenance protocols for industrial assets.</p>
+    <div style="display:grid;gap:10px;margin-top:10px">
+      <div class="modal-card">
+        <h5>1. Daily Pre-Shift Walkthrough</h5>
+        <p style="margin:0;font-size:11px;color:#a9bed5">Inspect visual vibration mounts, inspect thermal camera readouts on bearings, clear conveyor track debris, check lubricant reservoirs.</p>
+      </div>
+      <div class="modal-card">
+        <h5>2. Critical Alarm Trigger Protocol</h5>
+        <p style="margin:0;font-size:11px;color:#a9bed5">Upon receiving a Critical status (Red), immediately isolate power via the emergency stop breaker, notify area supervisor, and open the machine-specific repair guide.</p>
+      </div>
+      <div class="modal-card">
+        <h5>3. Lubrication & Calibration Cadence</h5>
+        <p style="margin:0;font-size:11px;color:#a9bed5">Ensure ISO VG 68 hydraulic oil is maintained on CNC axes. Conveyor bearings to receive Lithium EP2 grease every 500 operating hours.</p>
+      </div>
+    </div>
+  `;
+  const foot = `
+    <button class="btn" onclick="downloadRepairGuide()">Export Current Guide ↓</button>
+    <button class="btn secondary" onclick="closeModal()">Close</button>
+  `;
+  openModal('<i>🔧</i> Maintenance SOP Guide', content, foot);
+}
+
+function openSupportModal() {
+  const content = `
+    <p>Dispatch an emergency maintenance ticket or request manufacturer technical support.</p>
+    <div style="display:grid;gap:10px;margin-top:12px">
+      <div>
+        <label style="font-size:11px;color:#a9bed5;display:block;margin-bottom:4px">Target Machine</label>
+        <select id="supportMachine" style="width:100%;background:#091b30;border:1px solid #1a3c61;color:white;border-radius:8px;padding:8px;font-size:11px">
+          <option>Water Pump #M-004 (Critical Alert active)</option>
+          <option>Air Compressor #M-003 (Check Soon)</option>
+          <option>Conveyor Belt #M-002</option>
+          <option>CNC Machine #M-001</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11px;color:#a9bed5;display:block;margin-bottom:4px">Urgency Level</label>
+        <select style="width:100%;background:#091b30;border:1px solid #1a3c61;color:white;border-radius:8px;padding:8px;font-size:11px">
+          <option>Level 1 - Immediate Technician Dispatch (&lt; 15 mins)</option>
+          <option>Level 2 - Scheduled Shift Inspection (&lt; 2 hrs)</option>
+          <option>Level 3 - Routine Preventive Ticket</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11px;color:#a9bed5;display:block;margin-bottom:4px">Technician Notes</label>
+        <textarea id="supportNotes" rows="3" style="width:100%;background:#091b30;border:1px solid #1a3c61;color:white;border-radius:8px;padding:8px;font-size:11px" placeholder="Describe symptoms or required replacement tooling..."></textarea>
+      </div>
+    </div>
+  `;
+  const foot = `
+    <button class="btn" onclick="submitSupportTicket()">Dispatch Maintenance Team →</button>
+    <button class="btn secondary" onclick="closeModal()">Cancel</button>
+  `;
+  openModal('<i>◉</i> Contact Maintenance Support', content, foot);
+}
+
+function submitSupportTicket() {
+  const m = document.getElementById('supportMachine').value;
+  closeModal();
+  showToast(`Emergency ticket dispatched for ${m.split('(')[0].trim()}`);
+}
+
+function openSafetyModal() {
+  const content = `
+    <p>Mandatory Lockout / Tagout (LOTO) verification checklist before initiating equipment servicing.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:11px;color:#8fa9c6">Click any item or checkbox to verify zero energy:</span>
+      <button type="button" class="btn secondary" style="font-size:10px;padding:4px 9px" onclick="checkAllLoto()">Check All (6/6)</button>
+    </div>
+    <ul class="modal-checklist">
+      <li onclick="toggleCheck(this, event)" style="cursor:pointer"><input type="checkbox" id="chk1" onchange="updateLotoProgress()"><label for="chk1" style="cursor:pointer">1. Notify machine operators and floor supervisor of pending shutdown</label></li>
+      <li onclick="toggleCheck(this, event)" style="cursor:pointer"><input type="checkbox" id="chk2" onchange="updateLotoProgress()"><label for="chk2" style="cursor:pointer">2. Perform normal shutdown cycle through primary operator panel</label></li>
+      <li onclick="toggleCheck(this, event)" style="cursor:pointer"><input type="checkbox" id="chk3" onchange="updateLotoProgress()"><label for="chk3" style="cursor:pointer">3. Disconnect electrical circuit breaker and attach personal padlock</label></li>
+      <li onclick="toggleCheck(this, event)" style="cursor:pointer"><input type="checkbox" id="chk4" onchange="updateLotoProgress()"><label for="chk4" style="cursor:pointer">4. Bleed hydraulic/pneumatic residual pressure valves to zero</label></li>
+      <li onclick="toggleCheck(this, event)" style="cursor:pointer"><input type="checkbox" id="chk5" onchange="updateLotoProgress()"><label for="chk5" style="cursor:pointer">5. Fasten Danger Tag with technician signature and badge number</label></li>
+      <li onclick="toggleCheck(this, event)" style="cursor:pointer"><input type="checkbox" id="chk6" onchange="updateLotoProgress()"><label for="chk6" style="cursor:pointer">6. Verify zero energy state with multimeter and manual test cycle</label></li>
+    </ul>
+    <div style="background:#091d33;border:1px solid #1a3b5c;padding:12px;border-radius:8px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px">
+        <span>Checklist Completion:</span>
+        <b id="lotoProgressText">0 / 6 Completed</b>
+      </div>
+      <div class="track" style="height:8px"><div id="lotoProgressBar" class="fill green" style="width:0%"></div></div>
+    </div>
+  `;
+  const foot = `
+    <button class="btn" id="lotoSignBtn" onclick="signSafetyChecklist()">Authorize & Sign Off ✓</button>
+    <button class="btn secondary" onclick="closeModal()">Close</button>
+  `;
+  openModal('<i>🛡</i> Safety Lockout / Tagout Checklist', content, foot);
+  setTimeout(updateLotoProgress, 50);
+}
+
+function toggleCheck(li, ev) {
+  if (ev && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'LABEL')) {
+    updateLotoProgress();
+    return;
+  }
+  const chk = li.querySelector('input[type="checkbox"]');
+  if (chk) {
+    chk.checked = !chk.checked;
+    updateLotoProgress();
+  }
+}
+
+function checkAllLoto() {
+  const boxes = document.querySelectorAll('.modal-checklist input[type="checkbox"]');
+  boxes.forEach(b => b.checked = true);
+  updateLotoProgress();
+}
+
+function updateLotoProgress() {
+  const boxes = document.querySelectorAll('.modal-checklist input[type="checkbox"]');
+  if (!boxes.length) return;
+  let checked = 0;
+  for (let i = 0; i < boxes.length; i++) { if (boxes[i].checked) checked++; }
+  const pct = Math.round((checked / boxes.length) * 100);
+  const bar = document.getElementById('lotoProgressBar');
+  const txt = document.getElementById('lotoProgressText');
+  if (bar) bar.style.width = pct + '%';
+  if (txt) txt.textContent = `${checked} / ${boxes.length} Completed` + (checked === boxes.length ? ' (Certified)' : '');
+}
+
+function signSafetyChecklist() {
+  checkAllLoto();
+  closeModal();
+  showToast('✓ Zero energy state certified. All 6 LOTO verification points authorized & signed off.');
+}
+
+// Sidebar smooth navigation without hash jump or redirect
+function navigateSidebar(e, sectionId) {
+  if (e) e.preventDefault();
+  
+  // 1. Update active tab indicator in sidebar
+  const navLinks = document.querySelectorAll('.nav a');
+  navLinks.forEach(a => a.classList.remove('active'));
+  const targetLink = e ? (e.currentTarget || e.target.closest('a')) : null;
+  if (targetLink) {
+    targetLink.classList.add('active');
+  }
+
+  // 2. Smooth scrolling without URL hash redirect
+  if (sectionId === 'dashboard') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('Dashboard Overview');
+  } else if (sectionId === 'machines') {
+    const el = document.getElementById('machines');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.style.transition = 'box-shadow 0.4s ease, border-color 0.4s ease';
+      el.style.boxShadow = '0 0 24px rgba(32, 186, 255, 0.5)';
+      el.style.borderColor = 'var(--cyan)';
+      setTimeout(() => {
+        el.style.boxShadow = '';
+        el.style.borderColor = '';
+      }, 1600);
+      showToast('Machine Overview');
+    }
+  } else if (sectionId === 'analytics') {
+    const el = document.getElementById('analytics');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.style.transition = 'box-shadow 0.4s ease, border-color 0.4s ease';
+      el.style.boxShadow = '0 0 24px rgba(32, 186, 255, 0.5)';
+      el.style.borderColor = 'var(--cyan)';
+      setTimeout(() => {
+        el.style.boxShadow = '';
+        el.style.borderColor = '';
+      }, 1600);
+      showToast('Real-Time Monitor & Analytics');
+    }
+  }
+}
+
+// Automatically sync sidebar active tab on scroll
+window.addEventListener('scroll', () => {
+  const scrollPos = window.scrollY || window.pageYOffset;
+  const machinesEl = document.getElementById('machines');
+  const analyticsEl = document.getElementById('analytics');
+  const navLinks = document.querySelectorAll('.nav a');
+  
+  if (!machinesEl || !analyticsEl || !navLinks.length) return;
+  
+  const mTop = machinesEl.offsetTop - 140;
+  const aTop = analyticsEl.offsetTop - 140;
+  
+  navLinks.forEach(a => a.classList.remove('active'));
+  if (scrollPos >= aTop) {
+    if (navLinks[2]) navLinks[2].classList.add('active'); // Analytics
+  } else if (scrollPos >= mTop) {
+    if (navLinks[1]) navLinks[1].classList.add('active'); // Machines
+  } else {
+    if (navLinks[0]) navLinks[0].classList.add('active'); // Dashboard
+  }
+}, { passive: true });
+function openAlertsModal(e) {
+  if (e) e.preventDefault();
+  const content = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <p style="margin:0">Active system alerts requiring technician review or acknowledgment.</p>
+      <button class="btn secondary" style="font-size:10px;padding:6px 10px" onclick="acknowledgeAllAlerts()">Acknowledge All</button>
+    </div>
+    <div style="display:grid;gap:8px">
+      <div style="background:#280f15;border:1px solid #731e2a;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <span style="color:#ff5f6d;font-weight:700;font-size:11px">● CRITICAL - Water Pump #M-004</span>
+          <div style="font-size:11px;color:#e8b0b8;margin-top:2px">Bearing temperature 86.4°C exceeds 85°C threshold. Risk of seal seizure.</div>
+        </div>
+        <time style="font-size:10px;color:#c97f8c;white-space:nowrap;margin-left:10px">01:15 PM</time>
+      </div>
+      <div style="background:#261b0c;border:1px solid #734812;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <span style="color:#ffc15b;font-weight:700;font-size:11px">⚠ WARNING - Conveyor Belt #M-002</span>
+          <div style="font-size:11px;color:#e8d1aa;margin-top:2px">Vibration sensor detecting 2.8 mm/s radial oscillation on primary roller drive.</div>
+        </div>
+        <time style="font-size:10px;color:#c99d63;white-space:nowrap;margin-left:10px">12:40 PM</time>
+      </div>
+      <div style="background:#0b213b;border:1px solid #144f80;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <span style="color:#42baff;font-weight:700;font-size:11px">ⓘ INFORMATION - CNC Machine #M-001</span>
+          <div style="font-size:11px;color:#b2d9f8;margin-top:2px">Routine lubrication and spindle calibration scheduled for shift changeover.</div>
+        </div>
+        <time style="font-size:10px;color:#78a6cb;white-space:nowrap;margin-left:10px">11:30 AM</time>
+      </div>
+    </div>
+  `;
+  openModal('<i>♧</i> System Alerts & Notifications', content);
+}
+
+function acknowledgeAllAlerts() {
+  document.querySelector('.nav .count').style.display = 'none';
+  document.querySelector('.bell:after').style.display = 'none';
+  closeModal();
+  showToast('All active alerts acknowledged');
+}
+
+function openSettingsModal(e) {
+  if (e) e.preventDefault();
+  const currentUrl = typeof ENV_CONFIG !== 'undefined' ? ENV_CONFIG.getWebhookUrl() : (localStorage.getItem('machina_webhook_url') || 'https://api.agents.snsihub.ai/webhook/0210ba9a-3b98-49bf-9a32-6a0f13fd467b');
+  const pollInterval = typeof ENV_CONFIG !== 'undefined' ? ENV_CONFIG.getPollInterval() : 30000;
+  const autoSync = localStorage.getItem('machina_auto_sync_enabled') === 'true';
+
+  const content = `
+    <p>Configure production webhook endpoints, polling intervals, and real-time backend synchronization.</p>
+    <div style="display:grid;gap:12px;margin-top:12px">
+      <div>
+        <label style="font-size:11px;color:#a9bed5;display:block;margin-bottom:4px">Production Webhook Endpoint</label>
+        <input id="settingWebhook" type="text" value="${currentUrl}" style="width:100%;background:#091b30;border:1px solid #1a3c61;color:white;border-radius:8px;padding:9px;font-size:11px" />
+        <small style="font-size:10px;color:#8fa9c6;display:block;margin-top:4px">Connected via HTTP POST to SNS Hub / MAINTAIN AI Multi-Agent Pipeline</small>
+      </div>
+      <div class="modal-grid" style="margin:0">
+        <div>
+          <label style="font-size:11px;color:#a9bed5;display:block;margin-bottom:4px">Background Polling Interval</label>
+          <select id="settingPollInterval" style="width:100%;background:#091b30;border:1px solid #1a3c61;color:white;border-radius:8px;padding:8px;font-size:11px">
+            <option value="15000" ${pollInterval === 15000 ? 'selected' : ''}>15 Seconds</option>
+            <option value="30000" ${pollInterval === 30000 ? 'selected' : ''}>30 Seconds (Recommended)</option>
+            <option value="60000" ${pollInterval === 60000 ? 'selected' : ''}>60 Seconds</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;margin-top:18px">
+          <input type="checkbox" id="settingAutoSync" ${autoSync ? 'checked' : ''} style="accent-color:#20baff;width:16px;height:16px;cursor:pointer">
+          <label for="settingAutoSync" style="font-size:11px;color:#c0d3e8;margin-left:8px;cursor:pointer">Enable Periodic Polling</label>
+        </div>
+      </div>
+      <div style="background:#0a1e34;border:1px solid #1c3c5e;border-radius:8px;padding:10px;font-size:11px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span>Backend Status: <b>${MachinaApi.status}</b></span>
+          <button class="btn secondary" style="font-size:10px;padding:6px 10px" onclick="testBackendFromSettings()">Test Connection</button>
+        </div>
+        <div id="settingsTestResult" style="margin-top:6px;font-size:10px;color:#9ebcd8">${MachinaApi.lastError ? 'Last result: ' + MachinaApi.lastError : 'Endpoint ready for requests.'}</div>
+      </div>
+    </div>
+  `;
+  const foot = `
+    <button class="btn" onclick="saveSettings()">Save Configuration</button>
+    <button class="btn secondary" onclick="closeModal()">Cancel</button>
+  `;
+  openModal('<i>☷</i> Production API Settings', content, foot);
+}
+
+async function testBackendFromSettings() {
+  const resultEl = document.getElementById('settingsTestResult');
+  resultEl.textContent = 'Testing production endpoint…';
+  const customUrl = document.getElementById('settingWebhook').value.trim();
+  if (customUrl && typeof ENV_CONFIG !== 'undefined') {
+    ENV_CONFIG.setWebhookUrl(customUrl);
+  }
+  const res = await MachinaApi.sync();
+  if (res.success) {
+    resultEl.innerHTML = '<span style="color:var(--green)">✓ Connected successfully. Real backend data received.</span>';
+  } else {
+    resultEl.innerHTML = `<span style="color:var(--red)">✗ Connection error: ${res.error}</span>`;
+  }
+}
+
+function saveSettings() {
+  const url = document.getElementById('settingWebhook').value.trim();
+  const pollVal = parseInt(document.getElementById('settingPollInterval').value, 10);
+  const autoSync = document.getElementById('settingAutoSync').checked;
+
+  if (typeof ENV_CONFIG !== 'undefined') {
+    if (url) ENV_CONFIG.setWebhookUrl(url);
+    ENV_CONFIG.setPollInterval(pollVal);
+  }
+  localStorage.setItem('machina_auto_sync_enabled', autoSync ? 'true' : 'false');
+
+  if (autoSync) {
+    MachinaApi.startPolling(null, pollVal);
+  } else {
+    MachinaApi.stopPolling();
+  }
+
+  closeModal();
+  showToast('Production API settings saved');
+}
+
+function openHelpModal(e) {
+  if (e) e.preventDefault();
+  const content = `
+    <p>Machine Predictive Maintenance is a factory intelligence platform providing AI telemetry analytics, early failure detection, and automated repair SOP guidance.</p>
+    <div style="display:grid;gap:10px;margin-top:10px">
+      <div class="modal-card">
+        <h5>Machine Overview & Statuses</h5>
+        <div style="font-size:11px;color:#a9bed5">Click on any row in the Machine Overview table to instantly load the asset's repair procedure and parts requirements.</div>
+      </div>
+      <div class="modal-card">
+        <h5>Dual Bar Chart Visualizer</h5>
+        <div style="font-size:11px;color:#a9bed5">Displays paired temperature (°C in orange) and vibration velocity (mm/s in blue) across 1-hour historical buckets.</div>
+      </div>
+      <div class="modal-card">
+        <h5>Speed & Keyboard Controls</h5>
+        <div style="font-size:11px;color:#a9bed5">Click <b>⚡ Speed Pill</b> to cycle 1s Fast / 0.5s Turbo / 2s · Press <code style="background:#142d4a;padding:2px 5px;border-radius:4px">Esc</code> to close modals.</div>
+      </div>
+    </div>
+  `;
+  openModal('<i>ⓘ</i> Help & Documentation', content);
+}
+
+function openProfileModal() {
+  const content = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+      <div class="avatar" style="width:50px;height:50px;font-size:18px">AS</div>
+      <div>
+        <strong style="font-size:15px;display:block">Admin User (Factory Manager)</strong>
+        <span style="font-size:11px;color:#8fa9c6">Badge #FM-4091 · Plant Sector 4</span>
+      </div>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-card"><h5>ROLE</h5><strong>System Administrator</strong><small style="color:var(--green)">Full Access</small></div>
+      <div class="modal-card"><h5>SESSION</h5><strong>Active (Local)</strong><small style="color:#8fa9c6">Expires in 6.4 hrs</small></div>
+    </div>
+  `;
+  openModal('<i>👤</i> Operator Profile', content);
+}
+
+// ─── Production Backend Integration ───────────────────────────────────────────
+
+// Update all 14 dashboard components with mapped backend data
+function updateDashboardFromBackend(data) {
+  if (!data) return;
+
+  // 1. Overall Health ring + pill
+  if (data.overallHealth !== undefined) {
+    const healthStrong = document.querySelector('.health-pill strong');
+    if (healthStrong) healthStrong.textContent = data.overallHealth + '%';
+    const ring = document.querySelector('.health-ring');
+    if (ring) ring.style.background =
+      `conic-gradient(var(--green) 0 ${data.overallHealth}%,#28435e ${data.overallHealth}%)`;
+  }
+
+  // 2. Statistics cards
+  const statStrongs = document.querySelectorAll('.stat strong');
+  if (data.totalMachines !== undefined && statStrongs[0]) statStrongs[0].textContent = data.totalMachines;
+  if (data.healthyMachines !== undefined && statStrongs[1]) statStrongs[1].textContent = data.healthyMachines;
+  if (data.needsAttention !== undefined && statStrongs[2]) statStrongs[2].textContent = data.needsAttention;
+  if (data.criticalAlerts !== undefined && statStrongs[3]) statStrongs[3].textContent = data.criticalAlerts;
+
+  // 3. Real-Time telemetry metrics
+  if (data.temperature !== undefined) metricTempEl.textContent = data.temperature + '°C';
+  if (data.vibration !== undefined) metricVibEl.textContent = data.vibration;
+  if (data.pressure !== undefined) metricPressEl.textContent = data.pressure;
+  if (data.rpm !== undefined) metricRpmEl.textContent = data.rpm;
+
+  // 4. Update baseTelemetry so live simulation tracks new baseline
+  if (data.temperature !== undefined) baseTelemetry.temp = parseFloat(data.temperature) || baseTelemetry.temp;
+  if (data.vibration !== undefined) baseTelemetry.vib = parseFloat(data.vibration) || baseTelemetry.vib;
+  if (data.pressure !== undefined) baseTelemetry.press = parseFloat(data.pressure) || baseTelemetry.press;
+  if (data.rpm !== undefined) baseTelemetry.rpm = parseInt(data.rpm, 10) || baseTelemetry.rpm;
+
+  // 5. Machine Overview table
+  if (data.machines && Array.isArray(data.machines) && data.machines.length > 0) {
+    const tbody = document.querySelector('#machineTable tbody');
+    if (tbody) {
+      const safe = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      tbody.innerHTML = data.machines.map(m => {
+        const st = (m.status || '').toLowerCase();
+        const cls = /critical/i.test(st) ? 'critical' : /warn|check|attention/i.test(st) ? 'warn' : 'ok';
+        return `<tr onclick="selectMachineRow('${safe(m.id)}')" data-id="${safe(m.id)}">
+          <td class="machine-name">${safe(m.name)}</td>
+          <td><span class="status ${cls}">${safe(m.status)}</span></td>
+          <td class="health">${safe(m.health)}</td>
+          <td><div class="mini-bars"><b style="height:45%"></b><b style="height:60%"></b><b style="height:52%"></b><b style="height:75%"></b><b style="height:68%"></b></div></td>
+        </tr>`;
+      }).join('');
+    }
+  }
+
+  // 6. Recent Alerts
+  if (data.alerts && Array.isArray(data.alerts) && data.alerts.length > 0) {
+    const container = document.querySelector('#alerts .alerts');
+    if (container) {
+      const safe = v => String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      container.innerHTML = data.alerts.map(a => {
+        const cls = /critical|high/i.test(a.severity) ? '' : /warn|medium/i.test(a.severity) ? 'warning' : 'info';
+        const icon = cls === '' ? '!' : cls === 'warning' ? '⚠' : 'i';
+        const color = cls === '' ? 'var(--red)' : cls === 'warning' ? 'var(--amber)' : '#42baff';
+        return `<div class="alert ${cls}">
+          <div class="alert-icon">${icon}</div>
+          <div>
+            <strong style="color:${color}">${safe(a.title)}</strong>
+            <p>${safe(a.machine)}${a.machine && a.message ? '<br>' : ''}${safe(a.message)}</p>
+          </div>
+          <time>${safe(a.time)}</time>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  // 7. Repair Recommendations (backend augments the active machine's guide)
+  if (data.repairGuidance) {
+    const g = data.repairGuidance;
+    const summaryEl = document.getElementById('repairSummary');
+    const causeEl = document.getElementById('repairCause');
+    const checksEl = document.getElementById('repairChecks');
+    const actionEl = document.getElementById('repairAction');
+    const repStatus = document.getElementById('repairStatus');
+
+    if (summaryEl && g.summary) summaryEl.textContent = g.summary;
+    if (causeEl && g.cause) causeEl.textContent = g.cause;
+    if (checksEl && g.checks && g.checks.length > 0) {
+      checksEl.innerHTML = g.checks.map(x => `<li>${x}</li>`).join('');
+    }
+    if (actionEl && g.action) actionEl.textContent = g.action;
+    if (repStatus) {
+      const urgencyColor = /high|critical/i.test(g.urgency || '') ? 'var(--red)' : /medium|warn/i.test(g.urgency || '') ? 'var(--amber)' : 'var(--green)';
+      repStatus.textContent = `● ${g.urgency || 'AI Analysed'} · From Backend`;
+      repStatus.style.color = urgencyColor;
+    }
+  }
+
+  // 8. Machine Health Trend bars (backend health values)
+  if (data.healthTrend && Array.isArray(data.healthTrend) && data.healthTrend.length === 4) {
+    const healthRows = document.querySelectorAll('#healthBars .health-row');
+    for (let i = 0; i < healthRows.length && i < data.healthTrend.length; i++) {
+      const fill = healthRows[i].querySelector('.fill');
+      const label = healthRows[i].querySelector('b');
+      if (fill) fill.style.width = data.healthTrend[i] + '%';
+      if (label) label.textContent = data.healthTrend[i] + '%';
+    }
+  }
+
+    // 9. Update Real-Time Bar Chart bars to reflect active telemetry
+  const barGroups = document.querySelectorAll('#sensorBarChart .bar-group');
+  if (barGroups.length > 0) {
+    const lastBars = barGroups[barGroups.length - 1].querySelectorAll('.bar');
+    if (lastBars.length >= 2 && data.temperature !== undefined && data.vibration !== undefined) {
+      const curTemp = parseFloat(data.temperature) || 72;
+      const curVib = parseFloat(data.vibration) || 2.1;
+      const tHeight = Math.min(88, Math.max(30, Math.round(55 + (curTemp - 72) * 2.5)));
+      const vHeight = Math.min(82, Math.max(20, Math.round(40 + (curVib - 2.1) * 12)));
+      lastBars[0].style.height = tHeight + '%';
+      lastBars[1].style.height = vHeight + '%';
+    }
+  }
+
+  // 10. Highlight active machine in overview table
+  if (data.activeMachine && data.activeMachine.id) {
+    const trs = document.querySelectorAll('#machineTable tbody tr');
+    for (let i = 0; i < trs.length; i++) {
+      trs[i].classList.toggle('selected', trs[i].getAttribute('data-id') === data.activeMachine.id);
+    }
+  }
+
+  showToast('Dashboard updated from MAINTAIN AI backend');
+}
+
+// Wire MachinaApi events to dashboard UI (called once after api.js loads)
+function initMachinaApiEvents() {
+  if (typeof MachinaApi === 'undefined') return;
+
+  MachinaApi.on('data', (rawData) => {
+    const mapped = MachinaApi.mapBackendDataToUI(rawData);
+    if (mapped) updateDashboardFromBackend(mapped);
+  });
+
+  MachinaApi.on('status', ({ status }) => {
+    const statusEl = document.getElementById('backendStatus');
+    const badge = document.getElementById('telemetrySource');
+    if (!statusEl) return;
+    if (status === 'CONNECTED') {
+      statusEl.innerHTML = '<span style="color:var(--green)">● Backend Connected</span>';
+      if (badge) { badge.textContent = '● Backend'; badge.style.color = 'var(--green)'; }
+    } else if (status === 'CONNECTING') {
+      statusEl.innerHTML = '<span style="color:var(--amber)">● Connecting…</span>';
+    } else if (status === 'ERROR') {
+      statusEl.innerHTML = '<span style="color:var(--red)">● Backend Error</span>';
+    } else if (status === 'IDLE') {
+      statusEl.innerHTML = '<span style="color:#8fa9c6">● Idle</span>';
+    }
+  });
+
+  MachinaApi.on('error', ({ error }) => {
+    showToast('Backend: ' + error);
+  });
+
+  // Restore auto-sync polling if previously enabled
+  if (localStorage.getItem('machina_auto_sync_enabled') === 'true') {
+    const interval = typeof ENV_CONFIG !== 'undefined' ? ENV_CONFIG.getPollInterval() : 30000;
+    MachinaApi.startPolling(null, interval);
+  }
+}
+
+// Production SNS Hub / MAINTAIN AI sync
+async function syncWithSNSBackend() {
+  const syncBtn = document.getElementById('syncBackendBtn');
+  const statusEl = document.getElementById('backendStatus');
+
+  if (!syncBtn || !statusEl) return;
+  syncBtn.disabled = true;
+  syncBtn.textContent = 'Syncing…';
+  statusEl.innerHTML = '<span style="color:var(--amber)">● Connecting…</span>';
+
+  // Use selected machine from repair recommendations dropdown
+  const selectedMachine = (document.getElementById('repairMachine') || {}).value || 'pump';
+
+  if (typeof MachinaApi !== 'undefined') {
+    // Use production API service
+    const result = await MachinaApi.sync(selectedMachine);
+
+    if (result.success) {
+      const mapped = MachinaApi.mapBackendDataToUI(result.data, selectedMachine);
+      if (mapped) updateDashboardFromBackend(mapped);
+      statusEl.innerHTML = '<span style="color:var(--green)">● Backend Connected</span>';
+      const badge = document.getElementById('telemetrySource');
+      if (badge) { badge.textContent = '● Backend'; badge.style.color = 'var(--green)'; }
+      showToast('Backend connected (200 OK) · Webhook active');
+    } else {
+      const errMsg = result.error || 'Unknown error';
+      statusEl.innerHTML = `<span style="color:var(--red)" title="${errMsg}">● Backend Error</span>`;
+
+      // Identify if it's the "workflow inactive" error and guide the user
+      if (/inactive|not found/i.test(errMsg)) {
+        showToast('⚠ SNS Hub workflow inactive – please enable it in your SNS Hub dashboard');
+      } else if (/timeout|abort/i.test(errMsg)) {
+        showToast('⚠ Backend timeout – check network or increase timeout in settings');
+      } else {
+        showToast('Backend error: ' + errMsg.substring(0, 60));
+      }
+    }
+  } else {
+    // Fallback: direct fetch if api.js failed to load
+    try {
+      const webhookUrl = localStorage.getItem('machina_webhook_url') || 'https://api.agents.snsihub.ai/webhook/0210ba9a-3b98-49bf-9a32-6a0f13fd467b';
+      const controller = new AbortController();
+      const tid = setTimeout(() => controller.abort(), 15000);
+      const res = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json, text/plain, */*' },
+        body: JSON.stringify({ chatInput: `Predictive maintenance analysis for machine: ${selectedMachine}` }),
+        signal: controller.signal
+      });
+      clearTimeout(tid);
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+      statusEl.innerHTML = '<span style="color:var(--green)">● Connected</span>';
+      showToast('Backend connected');
+    } catch (err) {
+      statusEl.innerHTML = `<span style="color:var(--red)" title="${err.message}">● Backend Error</span>`;
+      showToast('Connection failed: ' + err.message.substring(0, 50));
+    }
+  }
+
+  syncBtn.disabled = false;
+  syncBtn.textContent = 'Connect / Sync';
+}
+
+// Initialise API events after DOM + scripts are ready
+initMachinaApiEvents();
+
+// Initial sync of all 14 dashboard components with active machine telemetry
+(function() {
+  const initialMachine = (document.getElementById('repairMachine') || {}).value || 'pump';
+  if (typeof MachinaApi !== 'undefined' && typeof updateDashboardFromBackend === 'function') {
+    const initialMapped = MachinaApi.mapBackendDataToUI({}, initialMachine);
+    if (initialMapped) updateDashboardFromBackend(initialMapped);
+  }
+})();
+</script>
+</body>
+</html>
+

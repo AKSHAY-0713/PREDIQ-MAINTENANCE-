@@ -1,0 +1,13 @@
+{
+  "machine_id": "M-004",
+  "machine_name": "Water Pump #M-004",
+  "machine_type": "Water Pump",
+  "timestamp": "2026-11-13T13:36:00Z",
+  "sensors": {
+    "temperature_c": 86.4,
+    "vibration_rms_mm_s": 3.4,
+    "current_a": 18.2
+  },
+  "prompt": "Machine: Water Pump #M-004 (Water Pump). Telemetry: Temperature = 86.4 C, Vibration = 3.4 mm/s, Current = 18.2 A. Diagnose faults and predict health.",
+  "chatInput": "Machine: Water Pump #M-004 (Water Pump). Telemetry: Temperature = 86.4 C, Vibration = 3.4 mm/s, Current = 18.2 A. Diagnose faults and predict health."
+}

@@ -1,0 +1,21 @@
+
+  <!-- ═══ DASHBOARD DANGER ZONE & CRITICAL ALERTS BANNER ═══ -->
+  <section class="panel danger-banner-pulsing" id="dashboardDangerBanner" style="margin-top:12px;border:1px solid #ff4d5d77;background:linear-gradient(135deg,rgba(40,15,21,0.92),rgba(18,6,10,0.96));box-shadow:0 0 25px rgba(255,77,93,0.18);border-radius:14px;padding:16px;">
+    <div class="panel-head" style="margin-bottom:12px;border-bottom:1px solid rgba(255,77,93,0.25);padding-bottom:10px">
+      <div class="panel-title" style="display:flex;align-items:center;gap:10px">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:rgba(255,77,93,0.25);border:1px solid #ff4d5d;border-radius:8px;font-size:16px">🚨</span>
+        <div>
+          <span style="color:#ff6472;font-weight:800;font-size:13px;letter-spacing:0.5px">DANGER ZONE &amp; CRITICAL ANOMALIES</span>
+          <small style="display:block;font-size:10px;color:#caa0a7">Real-time threshold breaches requiring active engineering intervention</small>
+        </div>
+        <span id="dashDangerBadge" class="badge red" style="background:#ff4d5d;color:#fff;font-size:10px;padding:3px 9px;border-radius:12px;font-weight:700">1 CRITICAL</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn secondary" style="font-size:11px;padding:6px 12px;color:#20baff;border-color:#1a3c61" onclick="navigateTo('alerts',event)">Full Alerts Monitor ♧ →</button>
+        <button class="btn secondary" style="font-size:11px;padding:6px 12px;color:#ff9aa2;border-color:#731e2a" onclick="acknowledgeAllAlerts()">✓ Acknowledge All</button>
+      </div>
+    </div>
+    <div id="dashDangerAlertsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+      <!-- Live danger cards populated dynamically by renderDashboardAlerts() -->
+    </div>
+  </section>

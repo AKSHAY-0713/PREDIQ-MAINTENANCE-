@@ -1,0 +1,10 @@
+{
+  "machine_id": "M-004",
+  "machine_type": "Water Pump",
+  "timestamp": "2026-11-13T10:55:00Z",
+  "sensors": {
+    "temperature_c": 86.4,
+    "vibration_rms_mm_s": 3.4,
+    "current_a": 18.5
+  }
+}

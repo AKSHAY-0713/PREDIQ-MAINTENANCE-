@@ -1,0 +1,337 @@
+<!-- ═══ PAGE: ADMINS ════════════════════════════════════════════════════ -->
+<div id="page-admins" class="page" style="display:none">
+  <div class="page-banner">
+    <div class="eyebrow">User Access &amp; Security</div>
+    <h2>🛡️ Administrator Management</h2>
+    <p>Manage system administrators, permissions, contact details, and department access.</p>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input type="text" id="adminSearchInput" placeholder="Search admins by name, email, role..." oninput="renderAdminsTable()" style="width:260px">
+        <select class="select" id="adminRoleFilter" onchange="renderAdminsTable()">
+          <option value="">All Roles</option>
+          <option value="Super Admin">Super Admin</option>
+          <option value="Factory Manager">Factory Manager</option>
+          <option value="Maintenance Lead">Maintenance Lead</option>
+          <option value="Operations Lead">Operations Lead</option>
+        </select>
+      </div>
+      <button class="btn" onclick="openAdminModal()">+ Add New Admin</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="crud-table" id="adminsTable">
+        <thead>
+          <tr>
+            <th>Admin ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: WORKERS ═══════════════════════════════════════════════════ -->
+<div id="page-workers" class="page" style="display:none">
+  <div class="page-banner">
+    <div class="eyebrow">Human Resources &amp; Operations</div>
+    <h2>👷 Worker &amp; Technician Management</h2>
+    <p>Manage plant workers, shift assignments, skill sets, experience, and machine allocations.</p>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input type="text" id="workerSearchInput" placeholder="Search workers by name, skill, designation..." oninput="renderWorkersTable()" style="width:260px">
+        <select class="select" id="workerStatusFilter" onchange="renderWorkersTable()">
+          <option value="">All Statuses</option>
+          <option value="Available">Available</option>
+          <option value="On Mission">On Mission</option>
+          <option value="On Leave">On Leave</option>
+        </select>
+      </div>
+      <button class="btn" onclick="openWorkerModal()">+ Add New Worker</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="crud-table" id="workersTable">
+        <thead>
+          <tr>
+            <th>Worker ID</th>
+            <th>Name</th>
+            <th>Designation</th>
+            <th>Department</th>
+            <th>Assigned Machines</th>
+            <th>Shift Timing</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: MISSIONS ══════════════════════════════════════════════════ -->
+<div id="page-missions" class="page" style="display:none">
+  <div class="page-banner">
+    <div class="eyebrow">Task Orchestration</div>
+    <h2>📋 Mission &amp; Maintenance Task Management</h2>
+    <p>Assign diagnostic missions, set repair deadlines, track progress, and log completion.</p>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input type="text" id="missionSearchInput" placeholder="Search missions by title, machine, worker..." oninput="renderMissionsTable()" style="width:260px">
+        <select class="select" id="missionPriorityFilter" onchange="renderMissionsTable()">
+          <option value="">All Priorities</option>
+          <option value="Emergency">Emergency</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <select class="select" id="missionStatusFilter" onchange="renderMissionsTable()">
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Assigned">Assigned</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+          <option value="Overdue">Overdue</option>
+        </select>
+      </div>
+      <button class="btn" onclick="openMissionModal()">+ Create New Mission</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="crud-table" id="missionsTable">
+        <thead>
+          <tr>
+            <th>Mission ID</th>
+            <th>Title</th>
+            <th>Machine</th>
+            <th>Assigned Worker</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+            <th>Progress</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <div class="panel-head">
+      <div class="panel-title"><i style="color:var(--amber)">🔧</i>Preventive &amp; Corrective Maintenance Logs</div>
+      <button class="btn" onclick="openMaintenanceModal()">+ Schedule Maintenance</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="crud-table" id="maintenanceLogsTable">
+        <thead>
+          <tr>
+            <th>Log ID</th>
+            <th>Machine</th>
+            <th>Technician</th>
+            <th>Type</th>
+            <th>Scheduled / Done</th>
+            <th>Cost ($)</th>
+            <th>Replaced Parts</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: DEPARTMENTS ═══════════════════════════════════════════════ -->
+<div id="page-departments" class="page" style="display:none">
+  <div class="page-banner">
+    <div class="eyebrow">Organizational Units</div>
+    <h2>🏢 Department Management</h2>
+    <p>Manage operational factory divisions, department heads, allocated workforce, and assets.</p>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input type="text" id="deptSearchInput" placeholder="Search departments..." oninput="renderDepartmentsTable()" style="width:260px">
+      </div>
+      <button class="btn" onclick="openDepartmentModal()">+ Add Department</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="crud-table" id="departmentsTable">
+        <thead>
+          <tr>
+            <th>Dept ID</th>
+            <th>Department Name</th>
+            <th>Head of Dept</th>
+            <th>Contact Email</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: SENSOR CONFIGURATION ══════════════════════════════════════ -->
+<div id="page-sensorconfig" class="page" style="display:none">
+  <div class="page-banner">
+    <div class="eyebrow">Threshold Engineering</div>
+    <h2>🎛️ Sensor Configuration &amp; Alert Limits</h2>
+    <p>Configure dynamic operational threshold limits across all plant machines. Changes actively govern abnormality detection and AI analysis.</p>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <label style="font-size:11px;color:#a9bed5">Select Machine to Configure:</label>
+        <select class="select" id="sensorConfigMachineSelect" onchange="loadMachineThresholdsToForm(this.value)">
+          <option value="M-001">CNC Machine #M-001</option>
+          <option value="M-002">Conveyor Belt #M-002</option>
+          <option value="M-003">Air Compressor #M-003</option>
+          <option value="M-004" selected>Water Pump #M-004</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:10px">
+      <div style="background:#091b30;border:1px solid #1a3c61;border-radius:12px;padding:16px">
+        <h4 style="color:#20baff;margin:0 0 12px;font-size:12px">♨ Temperature Limits (°C)</h4>
+        <div style="display:grid;gap:10px">
+          <div>
+            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Warning Limit (°C)</label>
+            <input type="number" id="cfgTempWarn" step="0.1" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
+          </div>
+          <div>
+            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Critical Limit (°C)</label>
+            <input type="number" id="cfgTempCrit" step="0.1" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
+          </div>
+        </div>
+      </div>
+      <div style="background:#091b30;border:1px solid #1a3c61;border-radius:12px;padding:16px">
+        <h4 style="color:#20baff;margin:0 0 12px;font-size:12px">∿ Vibration Limits (mm/s)</h4>
+        <div style="display:grid;gap:10px">
+          <div>
+            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Warning Limit (mm/s)</label>
+            <input type="number" id="cfgVibWarn" step="0.1" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
+          </div>
+          <div>
+            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Critical Limit (mm/s)</label>
+            <input type="number" id="cfgVibCrit" step="0.1" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
+          </div>
+        </div>
+      </div>
+      <div style="background:#091b30;border:1px solid #1a3c61;border-radius:12px;padding:16px">
+        <h4 style="color:#20baff;margin:0 0 12px;font-size:12px">✣ Pressure Range (bar)</h4>
+        <div style="display:grid;gap:10px">
+          <div>
+            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Minimum Pressure (bar)</label>
+            <input type="number" id="cfgPressMin" step="0.1" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
+          </div>
+          <div>
+            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Maximum Pressure (bar)</label>
+            <input type="number" id="cfgPressMax" step="0.1" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
+          </div>
+        </div>
+      </div>
+      <div style="background:#091b30;border:1px solid #1a3c61;border-radius:12px;padding:16px">
+        <h4 style="color:#20baff;margin:0 0 12px;font-size:12px">✧ RPM Operating Range</h4>
+        <div style="display:grid;gap:10px">
+          <div>
+            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Minimum RPM</label>
+            <input type="number" id="cfgRpmMin" step="10" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
+          </div>
+          <div>
+            <label style="font-size:10px;color:#a9bed5;display:block;margin-bottom:4px">Maximum RPM</label>
+            <input type="number" id="cfgRpmMax" step="10" style="width:100%;background:#061426;border:1px solid #1f476e;color:white;border-radius:6px;padding:8px;font-size:11px">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px">
+      <button class="btn" onclick="saveSensorThresholds()">Save Machine Thresholds</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: NOTIFICATIONS ═════════════════════════════════════════════ -->
+<div id="page-notifications" class="page" style="display:none">
+  <div class="page-banner">
+    <div class="eyebrow">Communication Center</div>
+    <h2>🔔 Notification &amp; Announcement Management</h2>
+    <p>Broadcast operational announcements, manage broadcast alerts, and track message dispatch.</p>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input type="text" id="notifSearchInput" placeholder="Search announcements..." oninput="renderNotificationsTable()" style="width:260px">
+      </div>
+      <button class="btn" onclick="openNotificationModal()">+ New Announcement</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="crud-table" id="notificationsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Announcement Title</th>
+            <th>Target Audience</th>
+            <th>Severity</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: PROFILE ═══════════════════════════════════════════════════ -->
+<div id="page-profile" class="page" style="display:none">
+  <div class="page-banner">
+    <div class="eyebrow">Personal Profile &amp; Credentials</div>
+    <h2>👤 Admin Profile &amp; Account Settings</h2>
+    <p>Update administrator details, security credentials, email, and notification preferences.</p>
+  </div>
+  <div class="panel" style="max-width:680px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px">
+      <div class="avatar" style="width:60px;height:60px;font-size:22px" id="profAvatar">AS</div>
+      <div>
+        <strong style="font-size:16px;display:block" id="profileDisplayName">Admin User</strong>
+        <span style="font-size:11px;color:#8fa9c6" id="profileDisplayRole">Factory Manager · Sector 4</span>
+      </div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div>
+        <label style="font-size:11px;color:#a9bed5;display:block;margin-bottom:4px">Full Name</label>
+        <input type="text" id="profName" value="Alex Sterling" style="width:100%;background:#091b30;border:1px solid #1a3c61;color:white;border-radius:8px;padding:9px;font-size:11px">
+      </div>
+      <div>
+        <label style="font-size:11px;color:#a9bed5;display:block;margin-bottom:4px">Email Address</label>
+        <input type="email" id="profEmail" value="admin@machina.ai" style="width:100%;background:#091b30;border:1px solid #1a3c61;color:white;border-radius:8px;padding:9px;font-size:11px">
+      </div>
+      <div>
+        <label style="font-size:11px;color:#a9bed5;display:block;margin-bottom:4px">Phone Number</label>
+        <input type="text" id="profPhone" value="+91 94000 12345" style="width:100%;background:#091b30;border:1px solid #1a3c61;color:white;border-radius:8px;padding:9px;font-size:11px">
+      </div>
+      <div>
+        <label style="font-size:11px;color:#a9bed5;display:block;margin-bottom:4px">Role &amp; Department</label>
+        <input type="text" id="profRole" value="Factory Manager" style="width:100%;background:#091b30;border:1px solid #1a3c61;color:white;border-radius:8px;padding:9px;font-size:11px">
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px">
+        <button class="btn" onclick="saveProfileSettings()">Save Profile Details</button>
+      </div>
+    </div>
+  </div>
+</div>

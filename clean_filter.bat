@@ -1,0 +1,2 @@
+@echo off
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ChildItem -Recurse -File -Include *.html,*.js,*.py,*.ps1 | Where-Object { $_.FullName -notlike '*\.git\*' } | ForEach-Object { $c = Get-Content $_.FullName -Raw -Encoding UTF8 -ErrorAction SilentlyContinue; if ($c -match 'gsk_[A-Za-z0-9]{30,}') { $c -replace 'gsk_[A-Za-z0-9]{30,}', 'YOUR_GROQ_API_KEY_HERE' | Set-Content $_.FullName -NoNewline -Encoding UTF8 } }"

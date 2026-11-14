@@ -1,0 +1,15 @@
+
+<!-- FLOATING ALERT NOTIFICATION PANEL -->
+<div id="alertNotifPanel" style="position:fixed;right:20px;bottom:90px;z-index:9999;width:320px;max-height:420px;overflow-y:auto;background:#07152a;border:1px solid #ff4d5d44;border-radius:14px;box-shadow:0 8px 40px #000a;display:none;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #1a3c61;background:linear-gradient(135deg,#0d2040,#12173a);border-radius:14px 14px 0 0;position:sticky;top:0;z-index:1">
+    <span style="font-size:12px;font-weight:700;color:#ff6472">&#128680; Live Alerts</span>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button onclick="acknowledgeAllAlerts();updateAlertPanel()" style="font-size:9px;background:#1a3c61;border:none;color:#20baff;padding:3px 8px;border-radius:5px;cursor:pointer">&#10003; All</button>
+      <button onclick="document.getElementById('alertNotifPanel').style.display='none'" style="background:none;border:none;color:#9db4cc;cursor:pointer;font-size:14px;line-height:1">x</button>
+    </div>
+  </div>
+  <div id="alertNotifBody" style="padding:10px;display:grid;gap:8px">
+    <div style="text-align:center;color:#5a8db0;font-size:11px;padding:20px">No active alerts</div>
+  </div>
+</div>
+

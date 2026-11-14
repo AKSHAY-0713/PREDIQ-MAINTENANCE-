@@ -1,0 +1,10 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Respond with: Groq connection working perfectly!"
+    }
+  ],
+  "max_tokens": 30
+}

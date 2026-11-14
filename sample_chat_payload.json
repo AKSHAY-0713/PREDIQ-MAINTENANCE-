@@ -1,0 +1,10 @@
+{
+  "chatInput": "Analyze sensor readings for Water Pump M-004: Temperature is 86.4 C, Vibration is 3.4 mm/s, Current is 18.5 A. Check for anomalies, severity, and recommend repair steps.",
+  "machine_id": "M-004",
+  "machine_type": "Water Pump",
+  "sensors": {
+    "temperature_c": 86.4,
+    "vibration_rms_mm_s": 3.4,
+    "current_a": 18.5
+  }
+}

@@ -1,0 +1,54 @@
+<!-- ═══ PAGE: ALERTS ═════════════════════════════════════════════════════ -->
+<div id="page-alerts" class="page" style="display:none">
+  <div class="page-banner">
+    <div class="eyebrow">System Notifications</div>
+    <h2>&#9671; Active Alerts &amp; Danger Notifications</h2>
+    <p>Real-time fault detection, anomaly notifications, and critical danger alerts across all monitored machinery.</p>
+  </div>
+  <!-- Alert Filters & Actions -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button onclick="filterAlerts('all')" id="alertFilterAll" style="background:linear-gradient(135deg,#20baff22,#20baff44);border:1px solid #20baff;color:#20baff;border-radius:20px;padding:6px 16px;font-size:11px;cursor:pointer;font-weight:600">All</button>
+      <button onclick="filterAlerts('critical')" id="alertFilterCritical" style="background:transparent;border:1px solid #ff4d5d55;color:#ff8a94;border-radius:20px;padding:6px 16px;font-size:11px;cursor:pointer">&#128308; Critical</button>
+      <button onclick="filterAlerts('warning')" id="alertFilterWarning" style="background:transparent;border:1px solid #ffad2855;color:#ffcc70;border-radius:20px;padding:6px 16px;font-size:11px;cursor:pointer">&#9888; Warning</button>
+      <button onclick="filterAlerts('info')" id="alertFilterInfo" style="background:transparent;border:1px solid #20baff55;color:#70d4ff;border-radius:20px;padding:6px 16px;font-size:11px;cursor:pointer">&#9432; Info</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn secondary" style="font-size:11px" onclick="acknowledgeAllAlerts()">&#10003; Acknowledge All</button>
+      <button class="btn secondary" style="font-size:11px;color:var(--amber)" onclick="clearAllAlerts()">&#128465; Clear All</button>
+    </div>
+  </div>
+  <!-- DANGER ZONE: Critical Alerts Panel -->
+  <section class="panel" id="dangerZonePanel" style="border:1px solid #ff4d5d55;background:linear-gradient(135deg,#1a0810,#200b13)">
+    <div class="panel-head">
+      <div class="panel-title"><i style="color:var(--red)">&#128680;</i><span style="color:#ff6472">DANGER ZONE - Critical Machine Alerts</span></div>
+      <span id="criticalAlertCount" style="font-size:11px;color:var(--red);font-weight:700">&#9679; Loading...</span>
+    </div>
+    <div id="criticalAlertsBody" style="display:grid;gap:10px;margin-top:10px">
+      <div style="text-align:center;color:#5a8db0;font-size:11px;padding:12px">Loading alerts...</div>
+    </div>
+  </section>
+  <!-- Active Alerts -->
+  <section class="panel" style="margin-top:14px">
+    <div class="panel-head">
+      <div class="panel-title"><i style="color:var(--amber)">&#9671;</i>Active System Alerts</div>
+      <span id="activeAlertCount" style="font-size:11px;color:var(--amber)">- Unresolved</span>
+    </div>
+    <div id="activeAlertsBody" style="display:grid;gap:10px;margin-top:8px">
+      <div style="text-align:center;color:#5a8db0;font-size:11px;padding:12px">Loading alerts...</div>
+    </div>
+  </section>
+  <!-- Historical Anomaly Log -->
+  <section class="panel" style="margin-top:14px">
+    <div class="panel-head"><div class="panel-title"><i style="color:#9db4cc">&#9636;</i>Historical Anomaly Log</div></div>
+    <table class="log-table">
+      <thead><tr><th>Time</th><th>Machine</th><th>Event</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="alertHistoryBody">
+        <tr><td>Yesterday 11:42 PM</td><td>Water Pump #M-004</td><td>Overtemperature warning</td><td><span class="status critical">Critical</span></td><td style="color:var(--amber)">Pending</td><td><button onclick="showToast('Alert acknowledged')" style="font-size:10px;background:#1a3c61;border:none;color:#20baff;padding:4px 8px;border-radius:5px;cursor:pointer">Ack</button></td></tr>
+        <tr><td>Yesterday 09:15 PM</td><td>Air Compressor #M-003</td><td>Vibration harmonic detected</td><td><span class="status warn">Warning</span></td><td style="color:var(--green)">Resolved</td><td>-</td></tr>
+        <tr><td>Nov 11, 2:30 PM</td><td>CNC Machine #M-001</td><td>Lubrication cycle completed</td><td><span class="status ok">Info</span></td><td style="color:var(--green)">Resolved</td><td>-</td></tr>
+        <tr><td>Nov 10, 8:00 AM</td><td>Conveyor Belt #M-002</td><td>Belt tracking misalignment</td><td><span class="status warn">Warning</span></td><td style="color:var(--green)">Resolved</td><td>-</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
