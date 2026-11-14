@@ -3924,6 +3924,52 @@ function logoutMachina(e) {
   if (btn) { btn.textContent = '?? Sign In to PREDIQ MACHINE ?'; btn.disabled = false; btn.style.background = 'linear-gradient(135deg,#1256cc,#0d8aed)'; }
   if (typeof showToast === 'function') showToast('Signed out. Please authenticate again.');
 }
+// ============================================================================
+// APK / MOBILE BUILD MODAL
+// ============================================================================
+function openApkModal(e) {
+  if (e) e.preventDefault();
+  var bodyHtml = '<div style="text-align:center;margin-bottom:18px">' +
+    '<div style="font-size:40px;margin-bottom:8px">\uD83D\uDCF1</div>' +
+    '<h3 style="margin:0 0 6px;color:white;font-size:18px">PREDIQ MACHINE \u2014 Mobile App</h3>' +
+    '<p style="font-size:12px;color:#8fa9c6;margin:0">Download or build the mobile application for Android devices</p>' +
+    '</div>' +
+    '<div style="display:grid;gap:14px">' +
+    '<div style="background:#091b30;border:1px solid #1a3c61;border-radius:12px;padding:16px">' +
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">' +
+    '<span style="font-size:24px">\uD83C\uDF10</span>' +
+    '<div><strong style="color:white;font-size:14px">PWA \u2014 Install from Browser</strong>' +
+    '<p style="font-size:11px;color:#8fa9c6;margin:2px 0 0">Works on Chrome, Edge, and Samsung Internet</p></div></div>' +
+    '<ol style="font-size:12px;color:#a9bed5;margin:0;padding-left:18px;line-height:1.8">' +
+    '<li>Open <code style="color:#20baff;background:#0a1e35;padding:2px 6px;border-radius:4px">http://localhost:8085/</code> in Chrome mobile</li>' +
+    '<li>Tap the <strong style="color:white">\u22EE Menu</strong> \u2192 <strong style="color:#35dfa0">Install App</strong> or <strong style="color:#35dfa0">Add to Home Screen</strong></li>' +
+    '<li>The app icon will appear on your home screen \u2014 runs offline!</li></ol></div>' +
+    '<div style="background:#091b30;border:1px solid #1a3c61;border-radius:12px;padding:16px">' +
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">' +
+    '<span style="font-size:24px">\uD83E\uDD16</span>' +
+    '<div><strong style="color:white;font-size:14px">Android Studio \u2014 Native APK</strong>' +
+    '<p style="font-size:11px;color:#8fa9c6;margin:2px 0 0">Full Android project with WebView + camera support</p></div></div>' +
+    '<ol style="font-size:12px;color:#a9bed5;margin:0;padding-left:18px;line-height:1.8">' +
+    '<li>Clone: <code style="color:#20baff;background:#0a1e35;padding:2px 6px;border-radius:4px">git clone https://github.com/AKSHAY-0713/PREDIQ-MAINTENANCE-.git</code></li>' +
+    '<li>Open the <code style="color:#20baff;background:#0a1e35;padding:2px 6px;border-radius:4px">android-app/</code> folder in Android Studio</li>' +
+    '<li>Click <strong style="color:white">Build \u2192 Build APK(s)</strong></li>' +
+    '<li>Install the APK on your device via USB or file transfer</li></ol></div>' +
+    '<div style="background:#091b30;border:1px solid #1a3c61;border-radius:12px;padding:16px">' +
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">' +
+    '<span style="font-size:24px">\uD83D\uDC99</span>' +
+    '<div><strong style="color:white;font-size:14px">Flutter \u2014 Cross-Platform Build</strong>' +
+    '<p style="font-size:11px;color:#8fa9c6;margin:2px 0 0">Build for Android, iOS, and Web from one codebase</p></div></div>' +
+    '<ol style="font-size:12px;color:#a9bed5;margin:0;padding-left:18px;line-height:1.8">' +
+    '<li>Clone: <code style="color:#20baff;background:#0a1e35;padding:2px 6px;border-radius:4px">git clone https://github.com/AKSHAY-0713/PREDIQ-MAINTENANCE-.git</code></li>' +
+    '<li>Navigate: <code style="color:#20baff;background:#0a1e35;padding:2px 6px;border-radius:4px">cd PREDIQ-MAINTENANCE-/flutter-app</code></li>' +
+    '<li>Run: <code style="color:#20baff;background:#0a1e35;padding:2px 6px;border-radius:4px">flutter pub get && flutter build apk --release</code></li>' +
+    '<li>APK output: <code style="color:#35dfa0;background:#0a1e35;padding:2px 6px;border-radius:4px">build/app/outputs/flutter-apk/app-release.apk</code></li></ol></div>' +
+    '<div style="text-align:center;padding:10px">' +
+    '<a href="https://github.com/AKSHAY-0713/PREDIQ-MAINTENANCE-" target="_blank" rel="noopener" ' +
+    'style="color:#20baff;font-size:13px;text-decoration:none;border:1px solid #1a3c61;padding:10px 20px;border-radius:8px;display:inline-block;background:#0a1e35">' +
+    '\u2B50 View Full Source on GitHub \u2192</a></div></div>';
+  openModal('\uD83D\uDCF1 PREDIQ MACHINE \u2014 Mobile App Build Guide', bodyHtml, '<button class="btn secondary" onclick="closeModal()">Close</button>');
+}
 </script>
 
 <!-- --- MACHINA ADMIN SYSTEM & CONTROLLERS -------------------------------- -->
@@ -6945,5 +6991,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </body>
 </html>
-
 
