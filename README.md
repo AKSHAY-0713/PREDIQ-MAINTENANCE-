@@ -1,4 +1,4 @@
-# PREDIQ MACHINE — AI Predictive Maintenance Platform
+﻿# PREDIQ MACHINE — AI Predictive Maintenance Platform
 
 <p align="center">
   <img src="prediq-logo.png" alt="PREDIQ MACHINE Logo" width="160" height="160" style="border-radius:24px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
@@ -24,6 +24,14 @@
 
 ---
 
+## 🌐 Live Web Application
+
+The application is deployed live on GitHub Pages:
+### 🔗 **[https://akshay-0713.github.io/PREDIQ-MAINTENANCE-/](https://akshay-0713.github.io/PREDIQ-MAINTENANCE-/)**
+
+Click the link above to view and test the live application directly in your browser without running any local servers!
+
+---
 ## 🚀 Key Features
 
 ### 1. 🚨 Danger Zone & Real-Time Abnormality Engine
