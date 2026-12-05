@@ -1,8 +1,10 @@
-const CACHE_NAME = 'machina-ai-v2';
+const CACHE_NAME = 'prediq-machine-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './prediq-logo.png',
+  './prediq-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -24,9 +26,16 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request).catch(() => caches.match('./index.html'));
+    fetch(event.request).then((networkResponse) => {
+      if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+        const clone = networkResponse.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+      }
+      return networkResponse;
+    }).catch(() => {
+      return caches.match(event.request).then((cached) => cached || caches.match('./index.html'));
     })
   );
 });

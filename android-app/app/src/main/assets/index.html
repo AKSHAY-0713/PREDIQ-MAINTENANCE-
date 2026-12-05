@@ -10,14 +10,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PREDIQ MACHINE">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="prediq-icon.png">
 <title>PREDIQ MACHINE — AI Predictive Maintenance</title>
 <style>
 :root{--bg:#061326;--panel:#0d203a;--panel2:#102946;--line:#1d3b5d;--blue:#159cff;--cyan:#31c8ff;--green:#19d889;--amber:#ffad28;--red:#ff4d5d;--purple:#a45cff;--muted:#91a8c4;--white:#eef6ff}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transparent 42%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
 .app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
-.sidebar{background:#081a30;border-right:1px solid #17416a;padding:24px 16px;display:flex;flex-direction:column;gap:28px}
-.brand{display:flex;align-items:center;gap:11px;padding:0 10px 14px;cursor:pointer}
+.sidebar{background:#081a30;border-right:1px solid #17416a;padding:22px 14px;display:flex;flex-direction:column;gap:24px;min-width:0}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px 14px;cursor:pointer;min-width:0;flex-shrink:0}
 .brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#20baff,#0871df);display:grid;place-items:center;font-size:23px;box-shadow:0 0 24px #078bff55}
 .brand strong{font-size:20px;letter-spacing:-.5px}
 .brand small{display:block;color:#8fa9c6;font-size:10px;margin-top:2px}
@@ -152,8 +153,8 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
 .tip .btn{background:#f5a51c;color:#172033;box-shadow:none}
 .footer{color:#67829e;text-align:center;font-size:10px;margin-top:20px}
 
-@media(max-width:1150px){.app{grid-template-columns:205px 1fr}.content-grid{grid-template-columns:1fr 1fr}.alerts-panel{grid-column:1/-1}.alerts{grid-template-columns:repeat(3,1fr);gap:12px}.alert{border-bottom:0;border-right:1px solid #1c3854;padding-right:10px}.bottom-grid{grid-template-columns:1fr 1fr}.tip{grid-column:1/-1}}
-@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px;border-right:0;border-bottom:1px solid #17416a}.brand{padding:0 4px}.nav{display:flex;overflow-x:auto;gap:5px}.nav a{padding:9px 11px;white-space:nowrap;font-size:12px}.nav .ico{font-size:15px}.side-status{display:none}.main{padding:16px 13px}.topbar{margin-bottom:14px}.search{width:65%}.profile div:last-child{display:none}.hero{padding:20px;min-height:175px}.hero h1{max-width:70%}.hero p{max-width:70%;font-size:12px}.health-pill{right:12px;top:18px;padding:9px}.health-ring{width:39px;height:39px}.health-ring:before{width:28px;height:28px}.health-pill strong{font-size:17px}.health-pill small,.health-pill em{font-size:9px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:12px 10px}.stat strong{font-size:20px}.stat span{font-size:10px}.stat small{display:none}.content-grid,.bottom-grid{grid-template-columns:1fr}.alerts-panel,.tip{grid-column:auto}.alerts{grid-template-columns:1fr;gap:0}.alert{border-right:0;border-bottom:1px solid #1c3854}.machine-table{font-size:10px}.machine-table td{padding:9px 3px}.monitor-grid{gap:5px}.metric strong{font-size:15px}.quick-grid{gap:6px}.quick{padding:12px 3px}.health-row{grid-template-columns:90px 1fr 30px}#backendStatus{display:none}#syncBackendBtn{font-size:10px;padding:8px 10px}}
+@media(max-width:1150px){.app{grid-template-columns:224px 1fr}.content-grid{grid-template-columns:1fr 1fr}.alerts-panel{grid-column:1/-1}.alerts{grid-template-columns:repeat(3,1fr);gap:12px}.alert{border-bottom:0;border-right:1px solid #1c3854;padding-right:10px}.bottom-grid{grid-template-columns:1fr 1fr}.tip{grid-column:1/-1}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px;border-right:0;border-bottom:1px solid #17416a;min-width:0;max-width:100vw;overflow:hidden}.brand{padding:0 4px}.nav{display:flex;overflow-x:auto;gap:5px}.nav a{padding:9px 11px;white-space:nowrap;font-size:12px}.nav .ico{font-size:15px}.side-status{display:none}.main{padding:16px 13px}.topbar{margin-bottom:14px}.search{width:65%}.profile div:last-child{display:none}.hero{padding:20px;min-height:175px}.hero h1{max-width:70%}.hero p{max-width:70%;font-size:12px}.health-pill{right:12px;top:18px;padding:9px}.health-ring{width:39px;height:39px}.health-ring:before{width:28px;height:28px}.health-pill strong{font-size:17px}.health-pill small,.health-pill em{font-size:9px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:12px 10px}.stat strong{font-size:20px}.stat span{font-size:10px}.stat small{display:none}.content-grid,.bottom-grid{grid-template-columns:1fr}.alerts-panel,.tip{grid-column:auto}.alerts{grid-template-columns:1fr;gap:0}.alert{border-right:0;border-bottom:1px solid #1c3854}.machine-table{font-size:10px}.machine-table td{padding:9px 3px}.monitor-grid{gap:5px}.metric strong{font-size:15px}.quick-grid{gap:6px}.quick{padding:12px 3px}.health-row{grid-template-columns:90px 1fr 30px}#backendStatus{display:none}#syncBackendBtn{font-size:10px;padding:8px 10px}}
 @media(max-width:390px){.nav a{font-size:0;gap:0}.nav .ico{font-size:17px}.hero h1{font-size:23px}.health-pill{transform:scale(.88);transform-origin:top right}.stat-icon{width:35px;height:35px}.machine-table th:nth-child(3),.machine-table td:nth-child(3){display:none}}
 
 .repair-panel{margin-top:14px}.repair-layout{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}.repair-controls{background:#0a1d33;border:1px solid #1d3d5b;border-radius:12px;padding:14px}.repair-controls label{display:block;font-size:11px;color:#a9bed5;margin-bottom:8px}.repair-controls select{width:100%;background:#102c4a;color:#eaf4ff;border:1px solid #315574;border-radius:9px;padding:10px;font-size:12px;outline:none}.repair-status{display:inline-flex;align-items:center;gap:7px;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:700;margin-top:12px;background:#4b202b;color:#ff8791}.repair-status.warn{background:#4c391b;color:#ffc15b}.repair-status.ok{background:#0c3d35;color:#5ce7ae}.repair-summary{font-size:12px;line-height:1.6;color:#c4d5e7;margin:10px 0 0}.repair-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.repair-card{background:#0b1e34;border:1px solid #1d3b59;border-radius:12px;padding:13px}.repair-card h4{font-size:11px;margin:0 0 8px;color:#62caff}.repair-card p,.repair-card li{font-size:10px;line-height:1.55;color:#b8cbe0}.repair-card p{margin:0}.repair-card ul{margin:0;padding-left:16px}.repair-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:#382d18;border:1px solid #73511e;color:#f6d08b;font-size:10px;line-height:1.55}.repair-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.repair-actions .btn{font-size:10px}.repair-actions .btn.secondary{color:#dcecff}
@@ -492,7 +493,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
 <div id="loginSplash">
   <div class="login-card">
     <div class="login-logo">
-      <img src="prediq-logo.png" style="width:72px;height:72px;border-radius:18px;object-fit:cover;box-shadow:0 8px 24px rgba(32,186,255,0.4);margin-bottom:8px" alt="PREDIQ Logo">
+      <img src="prediq-icon.png" onerror="this.onerror=null;this.src='prediq-logo.png'" style="width:78px;height:78px;border-radius:18px;object-fit:cover;border:2px solid rgba(53,223,160,0.65);box-shadow:0 8px 26px rgba(32,186,255,0.4);margin-bottom:8px;display:inline-block" alt="PREDIQ Logo">
       <h2>PREDIQ MACHINE</h2>
       <small>Predictive Maintenance Platform</small>
     </div>
@@ -542,7 +543,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -20%,#12345b 0,transpare
 
 <div class="app">
 <aside class="sidebar">
-  <div class="brand" onclick="location.hash='#dashboard'"><img src="prediq-logo.png" style="width:38px;height:38px;border-radius:10px;object-fit:cover;box-shadow:0 0 10px rgba(32,186,255,0.4)" alt="PREDIQ Logo"><div><strong style="font-size:15px;line-height:1.2;display:block">PREDIQ MACHINE</strong><small>AI PREDICTIVE SYSTEM</small></div></div>
+  <div class="brand" onclick="navigateTo('dashboard',event)"><img src="prediq-icon.png" onerror="this.onerror=null;this.src='prediq-logo.png'" style="width:44px;height:44px;min-width:44px;flex-shrink:0;border-radius:12px;object-fit:cover;border:1.5px solid rgba(53,223,160,0.6);box-shadow:0 0 14px rgba(32,186,255,0.38);background:#0c4d40;display:block" alt="PREDIQ Logo"><div style="min-width:0;flex:1"><strong style="font-size:15px;line-height:1.2;display:block;white-space:nowrap;color:#ffffff;letter-spacing:0.2px">PREDIQ MACHINE</strong><small style="display:block;color:#35dfa0;font-size:9.5px;font-weight:700;letter-spacing:0.45px;margin-top:3px;white-space:nowrap">AI PREDICTIVE SYSTEM</small></div></div>
   <nav class="nav">
     <a id="nav-dashboard" class="active" href="#dashboard" onclick="navigateTo('dashboard',event)"><span class="ico">⌂</span>Dashboard</a>
     <a id="nav-machines" href="#machines" onclick="navigateTo('machines',event)"><span class="ico">⚙</span>Machines</a>
@@ -7009,7 +7010,20 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 </div>
 
-</body>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function() {
+    if (window.caches) {
+      caches.keys().then(function(keys) {
+        keys.forEach(function(k) { if (k.indexOf('machina-ai') === 0) caches.delete(k); });
+      }).catch(function(){});
+    }
+    navigator.serviceWorker.register('./sw.js').then(function(reg) {
+      reg.update().catch(function(){});
+    }).catch(function(){});
+  });
+}
+</script></body>
 </html>
 
 

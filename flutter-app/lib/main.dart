@@ -21,7 +21,7 @@ class MachinaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Machina AI',
+      title: 'PREDIQ MACHINE',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,

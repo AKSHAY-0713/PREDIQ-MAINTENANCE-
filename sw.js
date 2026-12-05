@@ -1,9 +1,10 @@
-const CACHE_NAME = 'prediq-machine-v3';
+const CACHE_NAME = 'prediq-machine-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './prediq-logo.png'
+  './prediq-logo.png',
+  './prediq-icon.png'
 ];
 
 self.addEventListener('install', (event) => {

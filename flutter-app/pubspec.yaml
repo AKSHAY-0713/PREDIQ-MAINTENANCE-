@@ -1,5 +1,5 @@
 name: machina_flutter_app
-description: "MACHINA AI Predictive Maintenance Industrial Mobile App"
+description: "PREDIQ MACHINE AI Predictive Maintenance Industrial Mobile App"
 publish_to: 'none'
 version: 2.0.0+2
 
@@ -22,3 +22,5 @@ flutter:
 
   assets:
     - assets/index.html
+    - assets/prediq-icon.png
+    - assets/prediq-logo.png
