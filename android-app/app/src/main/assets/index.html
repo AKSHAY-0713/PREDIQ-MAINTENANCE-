@@ -2425,7 +2425,7 @@ const metricPressEl = document.getElementById('metricPress');
 const metricRpmEl = document.getElementById('metricRpm');
 const lastBarGroupBars = document.querySelectorAll('#sensorBarChart .bar-group:last-child .bar');
 
-function runTelemetryTick() {
+function _baseRunTelemetryTick() {
   if (!telemetryActive) return;
   const tJitter = (Math.random() * 0.8 - 0.4).toFixed(1);
   const vJitter = (Math.random() * 0.2 - 0.1).toFixed(1);
@@ -2453,7 +2453,7 @@ function runTelemetryTick() {
 function startTelemetryTimer(ms) {
   if (telemetryTimer) clearInterval(telemetryTimer);
   telemetrySpeed = ms;
-  telemetryTimer = setInterval(runTelemetryTick, ms);
+  telemetryTimer = setInterval(() => runTelemetryTick(), ms);
 }
 startTelemetryTimer(1000);
 
@@ -3361,7 +3361,7 @@ function populateSupabaseSettingsUI() {
 }
 
 // Keep analytics page metric elements in sync with live telemetry
-const _origRunTick = runTelemetryTick;
+const _origRunTick = _baseRunTelemetryTick;
 function runTelemetryTick() {
   _origRunTick();
   const t2 = document.getElementById('metricTemp2');
@@ -6073,8 +6073,8 @@ function runTelemetryTick() {
     var tT = parseFloat(pm.temp_threshold) || 85;
     var vT = parseFloat(pm.vib_threshold) || 5;
     var mN = pm.machine_name || ('Machine #' + pm.machine_id);
-    if (parseFloat(curTemp) > tT) pushAlert(pm.machine_id, mN, 'Temperature', 'critical', 'Bearing temp ' + curTemp + 'C exceeds ' + tT + 'C critical threshold. Risk of seal seizure.');
-    else if (parseFloat(curTemp) > tT * 0.9) pushAlert(pm.machine_id, mN, 'Temperature-warn', 'warning', 'Temperature ' + curTemp + 'C approaching ' + tT + 'C limit (90%). Schedule inspection.');
+    if (parseFloat(curTemp) > tT) pushAlert(pm.machine_id, mN, 'Temperature', 'critical', 'Bearing temp ' + curTemp + '°C exceeds ' + tT + '°C critical threshold. Risk of seal seizure.');
+    else if (parseFloat(curTemp) > tT * 0.9) pushAlert(pm.machine_id, mN, 'Temperature-warn', 'warning', 'Temperature ' + curTemp + '°C approaching ' + tT + '°C limit (90%). Schedule inspection.');
     if (parseFloat(curVib) > vT) pushAlert(pm.machine_id, mN, 'Vibration', 'critical', 'Vibration ' + curVib + ' mm/s exceeds ' + vT + ' mm/s critical limit. Bearing damage risk.');
     else if (parseFloat(curVib) > vT * 0.75) pushAlert(pm.machine_id, mN, 'Vibration-warn', 'warning', 'Vibration ' + curVib + ' mm/s above 75% of ' + vT + ' mm/s limit. Monitor closely.');
   } catch(e) {}
